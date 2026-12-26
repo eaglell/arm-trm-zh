@@ -1,0 +1,8 @@
+##### ​D17.7.9 Effect on the exclusive
+monitors
+
+##### D17.7.9 Effect on the exclusive monitors
+
+If a Load-exclusive instruction or an operation between Load-exclusive and Store-exclusive instructions is sampled, and the sample record is written to an unrelated address, then to avoid a probe effect, Arm recommends that the Store-exclusive does not systematically fail on account of the sampled operation.
+
+If a Store-exclusive instruction is sampled, and the sample record is written to an unrelated address, then the Store-exclusive must not systematically fail on account of the instruction having been sampled.

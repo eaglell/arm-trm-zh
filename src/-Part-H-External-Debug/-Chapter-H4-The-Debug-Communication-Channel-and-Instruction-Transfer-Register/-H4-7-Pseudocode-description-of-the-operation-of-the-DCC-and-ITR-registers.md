@@ -1,0 +1,18 @@
+#### ​H4.7 Pseudocode description of the
+operation of the DCC and ITR registers
+
+#### H4.7 Pseudocode description of the operation of the DCC and ITR registers
+
+The basic operation of the DCC and ITR registers is shown by the following pseudocode functions. These functions do not cover the behavior when <a href="/documentation/ddi0487/na/-Part-K-Appendixes/-Appendix-K14-Registers-Index/-K14-1-Introduction-and-register-disambiguation/-K14-1-1-Register-name-disambiguation-by-Execution-state?lang=en#babeabbd" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-K-Appendixes/-Appendix-K14-Registers-Index/-K14-1-Introduction-and-register-disambiguation/-K14-1-1-Register-name-disambiguation-by-Execution-state?lang=en#babeabbd">OSLSR</a>.OSLK == 1, meaning that the OS Lock is locked:
+
+- <a href="/documentation/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-4-Shared-pseudocode/-J1-4-66-Write-DBGDTR-EL0?lang=en#asl_func_write_dbgdtr_el0_2" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-4-Shared-pseudocode/-J1-4-66-Write-DBGDTR-EL0?lang=en#asl_func_write_dbgdtr_el0_2"><code>Write_DBGDTR_EL0</code></a>`()`.
+
+- <a href="/documentation/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-4-Shared-pseudocode/-J1-4-64-Write-DBGDTRRX-EL0?lang=en#asl_func_write_dbgdtrrx_el0_2" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-4-Shared-pseudocode/-J1-4-64-Write-DBGDTRRX-EL0?lang=en#asl_func_write_dbgdtrrx_el0_2"><code>Write_DBGDTRRX_EL0</code></a>`()`.
+
+- <a href="/documentation/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-4-Shared-pseudocode/-J1-4-65-Write-DBGDTRTX-EL0?lang=en#asl_func_write_dbgdtrtx_el0_2" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-4-Shared-pseudocode/-J1-4-65-Write-DBGDTRTX-EL0?lang=en#asl_func_write_dbgdtrtx_el0_2"><code>Write_DBGDTRTX_EL0</code></a>`()`.
+
+- <a href="/documentation/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-4-Shared-pseudocode/-J1-4-67-Write-EDITR?lang=en#asl_func_write_editr_2" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-4-Shared-pseudocode/-J1-4-67-Write-EDITR?lang=en#asl_func_write_editr_2"><code>Write_EDITR</code></a>`()`.
+
+- <a href="/documentation/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-4-Shared-pseudocode/-J1-4-59-CheckForDCCInterrupts?lang=en#asl_func_checkfordccinterrupts_0" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-4-Shared-pseudocode/-J1-4-59-CheckForDCCInterrupts?lang=en#asl_func_checkfordccinterrupts_0"><code>CheckForDCCInterrupts</code></a>`()`.
+
+For the definition of the DTR Registers, see <a href="/documentation/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-4-Shared-pseudocode/-J1-4-60-DTR?lang=en#asl_shared_debug_dccanditr_dtr" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-4-Shared-pseudocode/-J1-4-60-DTR?lang=en#asl_shared_debug_dccanditr_dtr">shared/debug/dccanditr/DTR</a>.

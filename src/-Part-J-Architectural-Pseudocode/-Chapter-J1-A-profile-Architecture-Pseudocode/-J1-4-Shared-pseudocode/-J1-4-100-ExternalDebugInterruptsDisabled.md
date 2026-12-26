@@ -1,0 +1,43 @@
+##### ​J1.4.100
+ExternalDebugInterruptsDisabled
+
+##### J1.4.100 ExternalDebugInterruptsDisabled
+
+<div>
+
+    // ExternalDebugInterruptsDisabled()
+    // =================================
+    // Determine whether EDSCR disables interrupts routed to ‘target’.
+    func ExternalDebugInterruptsDisabled(target : bits(2)) => boolean
+    begin
+        var int_dis : boolean;
+        let ss : SecurityState = SecurityStateAtEL(target);
+        if IsFeatureImplemented(FEAT_Debugv8p4) then
+            if EDSCR().INTdis[0] == ‘1’ then
+                case ss of
+                    when SS_NonSecure => int_dis = ExternalInvasiveDebugEnabled();
+                    when SS_Secure    => int_dis = ExternalSecureInvasiveDebugEnabled();
+                    when SS_Realm     => int_dis = ExternalRealmInvasiveDebugEnabled();
+                    when SS_Root      => int_dis = ExternalRootInvasiveDebugEnabled();
+                end;
+            else
+                int_dis = FALSE;
+            end;
+        else
+            case target of
+                when EL3 =>
+                    int_dis = (EDSCR().INTdis == ‘11’ && ExternalSecureInvasiveDebugEnabled());
+                when EL2 =>
+                    int_dis = (EDSCR().INTdis == ‘1x’ && ExternalInvasiveDebugEnabled());
+                when EL1 =>
+                    if ss == SS_Secure then
+                        int_dis = (EDSCR().INTdis == ‘1x’ && ExternalSecureInvasiveDebugEnabled());
+                    else
+                        int_dis = (EDSCR().INTdis != ‘00’ && ExternalInvasiveDebugEnabled());
+                    end;
+            end;
+        end;
+        return int_dis;
+    end;
+
+</div>

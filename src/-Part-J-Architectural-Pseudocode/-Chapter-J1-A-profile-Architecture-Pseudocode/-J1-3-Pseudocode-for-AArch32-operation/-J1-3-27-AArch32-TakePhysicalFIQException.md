@@ -1,0 +1,37 @@
+##### ​J1.3.27
+AArch32_TakePhysicalFIQException
+
+##### J1.3.27 AArch32_TakePhysicalFIQException
+
+<div>
+
+    // AArch32_TakePhysicalFIQException()
+    // ==================================
+    noreturn func AArch32_TakePhysicalFIQException()
+    begin
+        // Check if routed to AArch64 state
+        var route_to_aarch64 : boolean = PSTATE.EL == EL0 && !ELUsingAArch32(EL1);
+        if !route_to_aarch64 && EL2Enabled() && !ELUsingAArch32(EL2) then
+            route_to_aarch64 = HCR_EL2().TGE == ‘1’ || (HCR_EL2().FMO == ‘1’ && !IsInHost());
+        end;
+        if !route_to_aarch64 then
+            route_to_aarch64 = EffectiveSCR_EL3_FIQ() == ‘1’;
+        end;
+        if route_to_aarch64 then AArch64_TakePhysicalFIQException(); end;
+        let route_to_monitor : boolean = HaveEL(EL3) && SCR().FIQ == ‘1’;
+        let route_to_hyp : boolean = (PSTATE.EL IN {EL0, EL1} && EL2Enabled() &&
+                                      (HCR().TGE == ‘1’ || HCR().FMO == ‘1’));
+        let preferred_exception_return : bits(32) = ThisInstrAddr{32}();
+        let vect_offset : integer = 0x1C;
+        let lr_offset : integer   = 4;
+        if route_to_monitor then
+            AArch32_EnterMonitorMode(preferred_exception_return, lr_offset, vect_offset);
+        elsif PSTATE.EL == EL2 || route_to_hyp then
+            let except : ExceptionRecord = ExceptionSyndrome(Exception_FIQ);
+            AArch32_EnterHypMode(except, preferred_exception_return, vect_offset);
+        else
+            AArch32_EnterMode(M32_FIQ, preferred_exception_return, lr_offset, vect_offset);
+        end;
+    end;
+
+</div>

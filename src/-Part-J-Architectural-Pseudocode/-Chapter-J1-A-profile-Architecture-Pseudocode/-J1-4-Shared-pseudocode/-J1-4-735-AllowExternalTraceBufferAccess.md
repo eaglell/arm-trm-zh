@@ -1,0 +1,44 @@
+##### ​J1.4.735
+AllowExternalTraceBufferAccess
+
+##### J1.4.735 AllowExternalTraceBufferAccess
+
+<div>
+
+    // AllowExternalTraceBufferAccess()
+    // ================================
+    // Returns TRUE if an external debug interface access to the Trace Buffer
+    // registers is allowed for the given Security state, FALSE otherwise.
+    // The access may also be subject to OS Lock, power-down, etc.
+    func AllowExternalTraceBufferAccess(addrdesc : AddressDescriptor) => boolean
+    begin
+        assert IsFeatureImplemented(FEAT_TRBE_EXT);
+        // FEAT_Debugv8p4 is always implemented when FEAT_TRBE_EXT is implemented.
+        assert IsFeatureImplemented(FEAT_Debugv8p4);
+        var etbad : bits(2) = if HaveEL(EL3) then MDCR_EL3().ETBAD else ‘11’;
+        // Check for reserved values
+        if !IsFeatureImplemented(FEAT_RME) && etbad IN {‘01’, ‘10’} then
+            (-, etbad) = ConstrainUnpredictableBits{2}(Unpredictable_RES_ETBAD);
+            // The value returned by ConstrainUnpredictableBits must be a
+            // non-reserved value
+            assert etbad IN {‘00’, ‘11’};
+        end;
+        case etbad of
+            when ‘00’ =>
+                if IsFeatureImplemented(FEAT_RME) then
+                    return addrdesc.paddress.paspace == PAS_Root;
+                else
+                    return addrdesc.paddress.paspace == PAS_Secure;
+                end;
+            when ‘01’ =>
+                assert IsFeatureImplemented(FEAT_RME);
+                return addrdesc.paddress.paspace IN {PAS_Root, PAS_Realm};
+            when ‘10’ =>
+                assert IsFeatureImplemented(FEAT_RME);
+                return addrdesc.paddress.paspace IN {PAS_Root, PAS_Secure};
+            when ‘11’ =>
+                return TRUE;
+        end;
+    end;
+
+</div>

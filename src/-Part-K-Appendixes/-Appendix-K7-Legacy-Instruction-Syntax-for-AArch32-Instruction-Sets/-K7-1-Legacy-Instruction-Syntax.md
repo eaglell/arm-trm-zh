@@ -1,0 +1,7 @@
+#### ​K7.1 Legacy Instruction Syntax
+
+#### K7.1 Legacy Instruction Syntax
+
+Early versions of the Arm Architecture defined an assembly language for A32 (ARM) instructions, and a separate assembly language for T32 (Thumb) instructions. UAL is based on the A32 assembly language, with some changes to the instruction syntax. The appendix describes those changes. The pre-UAL mnemonics are compatible with UAL, and might be supported by an assembler.
+
+The original T32 assembly language is not compatible with UAL, and is not described in the Manual.

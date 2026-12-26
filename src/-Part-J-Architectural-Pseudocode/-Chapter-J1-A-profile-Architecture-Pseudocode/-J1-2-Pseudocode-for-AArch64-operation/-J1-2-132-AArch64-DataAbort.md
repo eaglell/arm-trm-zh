@@ -1,0 +1,44 @@
+##### ​J1.2.132 AArch64_DataAbort
+
+##### J1.2.132 AArch64_DataAbort
+
+<div>
+
+    // AArch64_DataAbort()
+    // ===================
+    noreturn func AArch64_DataAbort(fault : FaultRecord)
+    begin
+        var target_el : bits(2);
+        if IsExternalAbort(fault) then
+            target_el = SyncExternalAbortTarget(fault);
+        else
+            let route_to_el2 : boolean = (EL2Enabled() && PSTATE.EL IN {EL0, EL1} &&
+                                          (HCR_EL2().TGE == ‘1’ ||
+                                           (IsFeatureImplemented(FEAT_RME) &&
+                                            fault.gpcf.gpf != GPCF_None &&
+                                            HCR_EL2().GPF == ‘1’) ||
+                                           (IsFeatureImplemented(FEAT_NV2) &&
+                                            fault.accessdesc.acctype == AccessType_NV2) ||
+                                           IsSecondStage(fault)));
+            if PSTATE.EL == EL3 then
+                target_el = EL3;
+            elsif PSTATE.EL == EL2 || route_to_el2 then
+                target_el = EL2;
+            else
+                target_el = EL1;
+            end;
+        end;
+        let preferred_exception_return : bits(64) = ThisInstrAddr{64}();
+        let route_to_serr : boolean = (IsExternalAbort(fault) &&
+                                          AArch64_RouteToSErrorOffset(target_el));
+        let vect_offset : integer = if route_to_serr then 0x180 else 0x0;
+        var except : ExceptionRecord;
+        if IsFeatureImplemented(FEAT_NV2) && fault.accessdesc.acctype == AccessType_NV2 then
+            except = AArch64_AbortSyndrome(Exception_NV2DataAbort, fault, target_el);
+        else
+            except = AArch64_AbortSyndrome(Exception_DataAbort, fault, target_el);
+        end;
+        AArch64_TakeException(target_el, except, preferred_exception_return, vect_offset);
+    end;
+
+</div>

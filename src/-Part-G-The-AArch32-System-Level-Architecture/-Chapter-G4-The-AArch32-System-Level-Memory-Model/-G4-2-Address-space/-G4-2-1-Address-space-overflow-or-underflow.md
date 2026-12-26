@@ -1,0 +1,22 @@
+##### ​G4.2.1 Address space overflow or
+underflow
+
+##### G4.2.1 Address space overflow or underflow
+
+This subsection describes address space overflow or underflow:
+
+###### G4.2.1.1 Instruction address space overflow
+
+When a PE performs a normal, sequential execution of instructions, it calculates:
+
+        address_of_next_instruction = address_of_current_instruction + size_of_executed_instruction
+
+This calculation is performed after each instruction to determine which instruction to execute next.
+
+If the address calculation performed after executing an A32 or T32 instruction overflows `0xFFFF_FFFF`, the Program Counter becomes <span class="small">UNKNOWN</span>.
+
+If the PE executes an instruction for which the instruction address, size, and alignment mean that it contains the bytes `0xFFFF_FFFF` and `0x0000_0000`, the bytes that apparently from `0x0000_0000` onwards come from an <span class="small">UNKNOWN</span> address.
+
+###### G4.2.1.2 Data address space overflow and underflow
+
+If the PE executes a load or store instruction for which the calculated address, total access size, and alignment mean that it accesses bytes `0xFFFF_FFFF` and `0x0000_0000`, then the bytes that apparently come from `0x0000_0000` onwards come from <span class="small">UNKNOWN</span> addresses.

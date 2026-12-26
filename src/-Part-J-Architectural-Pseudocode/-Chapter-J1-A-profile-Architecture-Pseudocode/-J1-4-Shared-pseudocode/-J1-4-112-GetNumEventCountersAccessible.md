@@ -1,0 +1,23 @@
+##### ​J1.4.112
+GetNumEventCountersAccessible
+
+##### J1.4.112 GetNumEventCountersAccessible
+
+<div>
+
+    // GetNumEventCountersAccessible()
+    // ===============================
+    // Return the number of event counters that can be accessed at the current Exception level.
+    func GetNumEventCountersAccessible() => integer{0..NUM_PMU_COUNTERS}
+    begin
+        var n : integer;
+        // Software can reserve some counters for EL2
+        if PSTATE.EL IN {EL1, EL0} && EL2Enabled() then
+            n = UInt(EffectiveHPMN());
+        else
+            n = UInt(EffectiveEPMN());
+        end;
+        return n as integer{0..NUM_PMU_COUNTERS};
+    end;
+
+</div>

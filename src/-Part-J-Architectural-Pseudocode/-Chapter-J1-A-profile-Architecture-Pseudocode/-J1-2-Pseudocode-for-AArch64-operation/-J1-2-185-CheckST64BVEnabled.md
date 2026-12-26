@@ -1,0 +1,31 @@
+##### ​J1.2.185 CheckST64BVEnabled
+
+##### J1.2.185 CheckST64BVEnabled
+
+<div>
+
+    // CheckST64BVEnabled()
+    // ====================
+    // Checks for trap on ST64BV instruction
+    func CheckST64BVEnabled(acqrel : boolean)
+    begin
+        var trap : boolean = FALSE;
+        let iss : bits(25) = 0x0[24:0];
+        var target_el : bits(2);
+        if PSTATE.EL == EL0 then
+            if !IsInHost() then
+                trap = SCTLR_EL1().EnASR == ‘0’;
+                target_el = if EL2Enabled() && HCR_EL2().TGE == ‘1’ then EL2 else EL1;
+            else
+                trap = SCTLR_EL2().EnASR == ‘0’;
+                target_el = EL2;
+            end;
+        end;
+        if !trap && EL2Enabled() && ((PSTATE.EL == EL0 && !IsInHost()) || PSTATE.EL == EL1) then
+            trap = !IsHCRXEL2Enabled() || HCRX_EL2().EnASR == ‘0’;
+            target_el = EL2;
+        end;
+        if trap then AArch64_OtherInstrTrap(target_el, iss); end;
+    end;
+
+</div>

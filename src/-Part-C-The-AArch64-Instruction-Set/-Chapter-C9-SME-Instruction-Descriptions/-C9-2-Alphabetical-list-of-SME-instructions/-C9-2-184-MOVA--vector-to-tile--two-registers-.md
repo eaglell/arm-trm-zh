@@ -1,0 +1,287 @@
+##### ​C9.2.184 MOVA
+(vector to tile, two registers)
+
+##### C9.2.184 MOVA (vector to tile, two registers)
+
+Move Z two-vector operand to ZA two-slice operand
+
+This instruction operates on a horizontal or vertical ZA two-slice operand within a ZA tile of the specified element size.
+
+The first slice of the two-slice operand is selected by rounding down the sum of the slice index register and the immediate offset to the nearest lower multiple of 2, modulo the number of slices in the tile.
+
+The immediate offset is a multiple of 2 in the range 0 to the number of elements in a 128-bit vector segment minus 2.
+
+This instruction is unpredicated.
+
+This instruction is used by the alias <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C9-SME-Instruction-Descriptions/-C9-2-Alphabetical-list-of-SME-instructions/-C9-2-174-MOV--vector-to-tile--two-registers-?lang=en#isa_mov_mova_za2_z" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C9-SME-Instruction-Descriptions/-C9-2-Alphabetical-list-of-SME-instructions/-C9-2-174-MOV--vector-to-tile--two-registers-?lang=en#isa_mov_mova_za2_z">MOV (vector to tile, two registers)</a>.
+
+It has encodings from 4 classes: <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C9-SME-Instruction-Descriptions/-C9-2-Alphabetical-list-of-SME-instructions/-C9-2-184-MOVA--vector-to-tile--two-registers-?lang=en#isa_mova_za2_z_iclass_8_bit" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C9-SME-Instruction-Descriptions/-C9-2-Alphabetical-list-of-SME-instructions/-C9-2-184-MOVA--vector-to-tile--two-registers-?lang=en#isa_mova_za2_z_iclass_8_bit">8-bit</a>, <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C9-SME-Instruction-Descriptions/-C9-2-Alphabetical-list-of-SME-instructions/-C9-2-184-MOVA--vector-to-tile--two-registers-?lang=en#isa_mova_za2_z_iclass_16_bit" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C9-SME-Instruction-Descriptions/-C9-2-Alphabetical-list-of-SME-instructions/-C9-2-184-MOVA--vector-to-tile--two-registers-?lang=en#isa_mova_za2_z_iclass_16_bit">16-bit</a>, <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C9-SME-Instruction-Descriptions/-C9-2-Alphabetical-list-of-SME-instructions/-C9-2-184-MOVA--vector-to-tile--two-registers-?lang=en#isa_mova_za2_z_iclass_32_bit" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C9-SME-Instruction-Descriptions/-C9-2-Alphabetical-list-of-SME-instructions/-C9-2-184-MOVA--vector-to-tile--two-registers-?lang=en#isa_mova_za2_z_iclass_32_bit">32-bit</a>, and <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C9-SME-Instruction-Descriptions/-C9-2-Alphabetical-list-of-SME-instructions/-C9-2-184-MOVA--vector-to-tile--two-registers-?lang=en#isa_mova_za2_z_iclass_64_bit" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C9-SME-Instruction-Descriptions/-C9-2-Alphabetical-list-of-SME-instructions/-C9-2-184-MOVA--vector-to-tile--two-registers-?lang=en#isa_mova_za2_z_iclass_64_bit">64-bit</a>
+
+###### 8-bit
+
+###### (FEAT_SME2)
+
+<div class="documents-fignone">
+
+<div>
+
+<a href="" class="documents-figcap"></a>
+
+</div>
+
+<img src="https://documentation-service.arm.com/static/6b23e309104f53664ed8ad84?token=" class="document-resource" data-document-resource-id="6b23e309104f53664ed8ad84" />
+
+</div>
+
+###### Encoding
+
+<div>
+
+    MOVA  ZA0<HV>.B[<Ws>, <offs1>:<offs2>], { <Zn1>.B-<Zn2>.B }
+
+</div>
+
+###### Decode for this encoding
+
+<div>
+
+    if !IsFeatureImplemented(FEAT_SME2) then EndOfDecode(Decode_UNDEF); end;
+    let s : integer = UInt(‘011’::Rs);
+    let nreg : integer{} = 2;
+    let esize : integer{} = 8;
+    let n : integer = UInt(Zn::‘0’);
+    let d : integer = 0;
+    let offset : integer = UInt(o3::‘0’);
+    let vertical : boolean = V == ‘1’;
+
+</div>
+
+###### 16-bit
+
+###### (FEAT_SME2)
+
+<div class="documents-fignone">
+
+<div>
+
+<a href="" class="documents-figcap"></a>
+
+</div>
+
+<img src="https://documentation-service.arm.com/static/6b23e308104f53664ed89eb8?token=" class="document-resource" data-document-resource-id="6b23e308104f53664ed89eb8" />
+
+</div>
+
+###### Encoding
+
+<div>
+
+    MOVA  <ZAd><HV>.H[<Ws>, <offs1>:<offs2>], { <Zn1>.H-<Zn2>.H }
+
+</div>
+
+###### Decode for this encoding
+
+<div>
+
+    if !IsFeatureImplemented(FEAT_SME2) then EndOfDecode(Decode_UNDEF); end;
+    let s : integer = UInt(‘011’::Rs);
+    let nreg : integer{} = 2;
+    let esize : integer{} = 16;
+    let n : integer = UInt(Zn::‘0’);
+    let d : integer = UInt(ZAd);
+    let offset : integer = UInt(o2::‘0’);
+    let vertical : boolean = V == ‘1’;
+
+</div>
+
+###### 32-bit
+
+###### (FEAT_SME2)
+
+<div class="documents-fignone">
+
+<div>
+
+<a href="" class="documents-figcap"></a>
+
+</div>
+
+<img src="https://documentation-service.arm.com/static/6b23e309104f53664ed8ac4b?token=" class="document-resource" data-document-resource-id="6b23e309104f53664ed8ac4b" />
+
+</div>
+
+###### Encoding
+
+<div>
+
+    MOVA  <ZAd><HV>.S[<Ws>, <offs1>:<offs2>], { <Zn1>.S-<Zn2>.S }
+
+</div>
+
+###### Decode for this encoding
+
+<div>
+
+    if !IsFeatureImplemented(FEAT_SME2) then EndOfDecode(Decode_UNDEF); end;
+    let s : integer = UInt(‘011’::Rs);
+    let nreg : integer{} = 2;
+    let esize : integer{} = 32;
+    let n : integer = UInt(Zn::‘0’);
+    let d : integer = UInt(ZAd);
+    let offset : integer = UInt(o1::‘0’);
+    let vertical : boolean = V == ‘1’;
+
+</div>
+
+###### 64-bit
+
+###### (FEAT_SME2)
+
+<div class="documents-fignone">
+
+<div>
+
+<a href="" class="documents-figcap"></a>
+
+</div>
+
+<img src="https://documentation-service.arm.com/static/6b23e309104f53664ed8a9db?token=" class="document-resource" data-document-resource-id="6b23e309104f53664ed8a9db" />
+
+</div>
+
+###### Encoding
+
+<div>
+
+    MOVA  <ZAd><HV>.D[<Ws>, <offs1>:<offs2>], { <Zn1>.D-<Zn2>.D }
+
+</div>
+
+###### Decode for this encoding
+
+<div>
+
+    if !IsFeatureImplemented(FEAT_SME2) then EndOfDecode(Decode_UNDEF); end;
+    let s : integer = UInt(‘011’::Rs);
+    let nreg : integer{} = 2;
+    let esize : integer{} = 64;
+    let n : integer = UInt(Zn::‘0’);
+    let d : integer = UInt(ZAd);
+    let offset : integer = 0;
+    let vertical : boolean = V == ‘1’;
+
+</div>
+
+###### Assembler Symbols
+
+\<HV\>  
+<a href="" id="isa_mova_za2_z_hv__5">​</a>
+
+Is the horizontal or vertical slice indicator, encoded in “V”:
+
+| **V** | **\<HV\>** |
+|-------|------------|
+| `0`   | `H`        |
+| `1`   | `V`        |
+
+<!-- -->
+
+\<Ws\>  
+<a href="" id="isa_mova_za2_z_ws__3">​</a>
+
+Is the 32-bit name of the slice index register W12-W15, encoded as “Rs” plus 12.
+
+<!-- -->
+
+\<offs1\>  
+<a href="" id="isa_mova_za2_z_offs1__5">​</a>
+
+For the “8-bit” variant: is the first slice index offset, encoded as “o3” times 2.
+
+<a href="" id="isa_mova_za2_z_offs1__7">​</a>
+
+For the “16-bit” variant: is the first slice index offset, encoded as “o2” times 2.
+
+<a href="" id="isa_mova_za2_z_offs1__8">​</a>
+
+For the “32-bit” variant: is the first slice index offset, encoded as “o1” times 2.
+
+<a href="" id="isa_mova_za2_z_offs1__6">​</a>
+
+For the “64-bit” variant: is the first slice index offset, with implicit value 0.
+
+<!-- -->
+
+\<offs2\>  
+<a href="" id="isa_mova_za2_z_offs2__3">​</a>
+
+For the “8-bit” variant: is the second slice index offset, encoded as “o3” times 2 plus 1.
+
+<a href="" id="isa_mova_za2_z_offs2__5">​</a>
+
+For the “16-bit” variant: is the second slice index offset, encoded as “o2” times 2 plus 1.
+
+<a href="" id="isa_mova_za2_z_offs2__6">​</a>
+
+For the “32-bit” variant: is the second slice index offset, encoded as “o1” times 2 plus 1.
+
+<a href="" id="isa_mova_za2_z_offs2__4">​</a>
+
+For the “64-bit” variant: is the second slice index offset, with implicit value 1.
+
+<!-- -->
+
+\<Zn1\>  
+<a href="" id="isa_mova_za2_z_zn1__4">​</a>
+
+Is the name of the first scalable vector register of the source multi-vector group, encoded as “Zn” times 2.
+
+<!-- -->
+
+\<Zn2\>  
+<a href="" id="isa_mova_za2_z_zn2__3">​</a>
+
+Is the name of the second scalable vector register of the source multi-vector group, encoded as “Zn” times 2 plus 1.
+
+<!-- -->
+
+\<ZAd\>  
+<a href="" id="isa_mova_za2_z_zad__0to1">​</a>
+
+For the “16-bit” variant: is the name of the ZA tile ZA0-ZA1 to be accessed, encoded in the “ZAd” field.
+
+<a href="" id="isa_mova_za2_z_zad__0to3">​</a>
+
+For the “32-bit” variant: is the name of the ZA tile ZA0-ZA3 to be accessed, encoded in the “ZAd” field.
+
+<a href="" id="isa_mova_za2_z_zad__0to7">​</a>
+
+For the “64-bit” variant: is the name of the ZA tile ZA0-ZA7 to be accessed, encoded in the “ZAd” field.
+
+###### Alias Conditions
+
+| **Alias**                             | **Is preferred when** |
+|---------------------------------------|-----------------------|
+| `MOV (vector to tile, two registers)` | `Unconditionally`     |
+
+###### Operation
+
+<div>
+
+    CheckStreamingSVEAndZAEnabled();
+    let VL : integer{} = CurrentVL();
+    if nreg == 4 && esize == 64 && VL < 256 then EndOfDecode(Decode_UNDEF); end;
+    let slices : integer = VL DIV esize;
+    let index : bits(32) = X{32}(s);
+    let slice : integer = ((UInt(index) - UInt(index) MOD nreg) + offset) MOD slices;
+    for r = 0 to nreg-1 do
+        let result : bits(VL) = Z{VL}(n + r);
+        ZAslice{VL}(d, esize, vertical, slice + r) = result;
+    end;
+
+</div>
+
+###### Operational Information
+
+This instruction is a data-independent-time instruction as described in <a href="/documentation/ddi0487/na/-Part-B-The-AArch64-Application-Level-Architecture/-Chapter-B1-The-AArch64-Application-Level-Programmers--Model/-B1-5-Software-control-features-and-EL0/-B1-5-6-About-PSTATE-DIT?lang=en#beiccddab3" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-B-The-AArch64-Application-Level-Architecture/-Chapter-B1-The-AArch64-Application-Level-Programmers--Model/-B1-5-Software-control-features-and-EL0/-B1-5-6-About-PSTATE-DIT?lang=en#beiccddab3">About PSTATE.DIT</a>.

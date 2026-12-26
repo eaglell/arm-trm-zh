@@ -1,0 +1,21 @@
+##### ​C6.1.1 Register size
+
+##### C6.1.1 Register size
+
+Most data processing, comparison, and conversion instructions that use the general-purpose registers as the source or destination operand have two instruction variants that operate on either a 32-bit or a 64-bit value.
+
+Where a 32-bit instruction form is selected, the following holds:
+
+- The upper 32 bits of the source registers are ignored.
+
+- The upper 32 bits of the destination register are set to zero.
+
+- Right shifts and right rotates inject at bit\[31\], not at bit\[63\].
+
+- The Condition flags, where set by the instruction, are calculated from the lower 32 bits.
+
+This distinction applies even when the results of a 32-bit instruction form are indistinguishable from the lower 32 bits calculated by the equivalent 64-bit instruction form. For example, a 32-bit bitwise `ORR` could be performed using a 64-bit `ORR` and simply ignoring the top 32 bits of the result. However, the A64 instruction set includes separate 32-bit and 64-bit forms of the `ORR` instruction.
+
+As well as distinct sign-extend or zero-extend instructions, the A64 instruction set also provides the ability to extend and shift the final source register of an `ADD`, `SUB`, `ADDS`, `or SUBS` instruction and the index register of a load/store instruction. This enables array index calculations involving a 64-bit array pointer and a 32-bit array index to be implemented efficiently.
+
+The assembly language notation enables the distinct identification of registers holding 32-bit values and registers holding 64-bit values. See <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C1-The-A64-Instruction-Set/-C1-2-Structure-of-the-A64-assembler-language/-C1-2-6-Register-names?lang=en#chdjgcfd" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C1-The-A64-Instruction-Set/-C1-2-Structure-of-the-A64-assembler-language/-C1-2-6-Register-names?lang=en#chdjgcfd">Register names</a> and <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C1-The-A64-Instruction-Set/-C1-3-Address-generation/-C1-3-1-Register-indexed-addressing?lang=en#chdcbeag" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C1-The-A64-Instruction-Set/-C1-3-Address-generation/-C1-3-1-Register-indexed-addressing?lang=en#chdcbeag">Register indexed addressing</a>.

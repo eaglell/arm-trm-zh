@@ -1,0 +1,113 @@
+##### ​D5.3.26 Exception 32-bit Address IS0
+Packet
+
+##### D5.3.26 Exception 32-bit Address IS0 Packet
+
+Purpose  
+Indicates that an exception has occurred.
+
+Configurations  
+All.
+
+###### Packet Layout
+
+<div class="documents-fignone">
+
+<div>
+
+<span class="documents-figcap">Figure D5-29 Exception 32-bit Address IS0 Packet</span>
+
+</div>
+
+<img src="https://documentation-service.arm.com/static/6b23e308104f53664ed8a4fe?token=" class="document-resource" data-document-resource-id="6b23e308104f53664ed8a4fe" alt="Exception 32-bit Address IS0 Packet" />
+
+</div>
+
+###### Field descriptions
+
+A  
+Preferred Exception Return address.
+
+Preferred Exception Return address bits\[1:0\] always have the value `0b00`.
+
+The address is compressed relative to address history buffer entry 0.
+
+The encoding for this field is Bit replacement.
+
+E  
+Identifies the elements that are indicated by this packet.
+
+The encoding for this field is POD.
+
+<div>
+
+<table>
+<thead>
+<tr class="header">
+<th>E</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>0b01</code></td>
+<td><ol type="1">
+<li><em>Exception element</em> (TYPE, ADDRESS).</li>
+</ol></td>
+</tr>
+<tr class="even">
+<td><code>0b10</code></td>
+<td><ol type="1">
+<li><p><em>Target Address element</em> (ADDRESS).</p></li>
+<li><p><em>Exception element</em> (TYPE, ADDRESS).</p></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+All other values are reserved. Reserved values might be defined in a future version of the architecture.
+
+TYPE  
+The exception type.
+
+The encoding for this field is POD.
+
+<div>
+
+| TYPE      | Description                                          |
+|-----------|------------------------------------------------------|
+| `0b00000` | PE Reset, also see PE Reset Packet.                  |
+| `0b00001` | Debug halt.                                          |
+| `0b00010` | Call.                                                |
+| `0b00011` | Trap.                                                |
+| `0b00100` | System Error.                                        |
+| `0b00110` | Inst debug.                                          |
+| `0b00111` | Data debug.                                          |
+| `0b01010` | Alignment.                                           |
+| `0b01011` | Inst Fault.                                          |
+| `0b01100` | Data Fault.                                          |
+| `0b01110` | IRQ.                                                 |
+| `0b01111` | FIQ.                                                 |
+| `0b10000` | <span class="small">IMPLEMENTATION DEFINED</span> 0. |
+| `0b10001` | <span class="small">IMPLEMENTATION DEFINED</span> 1. |
+| `0b10010` | <span class="small">IMPLEMENTATION DEFINED</span> 2. |
+| `0b10011` | <span class="small">IMPLEMENTATION DEFINED</span> 3. |
+| `0b10100` | <span class="small">IMPLEMENTATION DEFINED</span> 4. |
+| `0b10101` | <span class="small">IMPLEMENTATION DEFINED</span> 5. |
+| `0b10110` | <span class="small">IMPLEMENTATION DEFINED</span> 6. |
+| `0b10111` | <span class="small">IMPLEMENTATION DEFINED</span> 7. |
+| `0b11000` | Reserved.                                            |
+
+</div>
+
+All other values are reserved. Reserved values might be defined in a future version of the architecture.
+
+###### Additional information
+
+For more information about the decoding of this packet see <a href="/documentation/ddi0487/na/-Part-K-Appendixes/-Appendix-K10-Software-Usage-Examples/-K10-6-Use-of-the-Embedded-Trace-and-Trace-Buffer-Extensions/-K10-6-2-Stage-1--parsing-the-byte-stream?lang=en#ete_pseudocode_parse_exceptionpacket" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-K-Appendixes/-Appendix-K10-Software-Usage-Examples/-K10-6-Use-of-the-Embedded-Trace-and-Trace-Buffer-Extensions/-K10-6-2-Stage-1--parsing-the-byte-stream?lang=en#ete_pseudocode_parse_exceptionpacket">Parse_ExceptionPacket()</a>.
+
+For more information about the generation of this packet see <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D4-The-Embedded-Trace-Extension/-D4-5-About-the-ETE-trace-unit/-D4-5-12-Compression?lang=en#ete_address_compression" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D4-The-Embedded-Trace-Extension/-D4-5-About-the-ETE-trace-unit/-D4-5-12-Compression?lang=en#ete_address_compression">Address compression</a>.
+
+For more information about the encoding of this packet see <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D5-ETE-Protocol-Descriptions/-D5-1-About-the-ETE-protocol/-D5-1-1-Encoding-schemes?lang=en#ete_instruction_set_encoding" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D5-ETE-Protocol-Descriptions/-D5-1-About-the-ETE-protocol/-D5-1-1-Encoding-schemes?lang=en#ete_instruction_set_encoding">Instruction set encoding</a>.

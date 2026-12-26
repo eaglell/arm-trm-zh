@@ -1,0 +1,18 @@
+#### ​C2.2 General information about the A64
+instruction descriptions
+
+#### C2.2 General information about the A64 instruction descriptions
+
+This section provides general information about the A64 instruction descriptions. Some of this information also applies to System register descriptions, for example the terms defined in <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C2-About-the-A64-Instruction-Descriptions/-C2-2-General-information-about-the-A64-instruction-descriptions/-C2-2-2-Fixed-values-in-AArch64-instruction-and-System-register-descriptions?lang=en#beighhab" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C2-About-the-A64-Instruction-Descriptions/-C2-2-General-information-about-the-A64-instruction-descriptions/-C2-2-2-Fixed-values-in-AArch64-instruction-and-System-register-descriptions?lang=en#beighhab">Fixed values in AArch64 instruction and System register descriptions</a> apply to the AArch64 descriptions throughout this Manual. The following subsections provide this information:
+
+<div>
+
+- <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C2-About-the-A64-Instruction-Descriptions/-C2-2-General-information-about-the-A64-instruction-descriptions/-C2-2-1-Execution-of-instructions-in-Debug-state?lang=en#cjahdgdb" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C2-About-the-A64-Instruction-Descriptions/-C2-2-General-information-about-the-A64-instruction-descriptions/-C2-2-1-Execution-of-instructions-in-Debug-state?lang=en#cjahdgdb">Execution of instructions in Debug state</a>
+
+- <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C2-About-the-A64-Instruction-Descriptions/-C2-2-General-information-about-the-A64-instruction-descriptions/-C2-2-2-Fixed-values-in-AArch64-instruction-and-System-register-descriptions?lang=en#beighhab" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C2-About-the-A64-Instruction-Descriptions/-C2-2-General-information-about-the-A64-instruction-descriptions/-C2-2-2-Fixed-values-in-AArch64-instruction-and-System-register-descriptions?lang=en#beighhab">Fixed values in AArch64 instruction and System register descriptions</a>
+
+- <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C2-About-the-A64-Instruction-Descriptions/-C2-2-General-information-about-the-A64-instruction-descriptions/-C2-2-3-Modified-immediate-constants-in-A64-Advanced-SIMD-instructions?lang=en#modified_immediate_constants_in_a64advsimd_fp" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C2-About-the-A64-Instruction-Descriptions/-C2-2-General-information-about-the-A64-instruction-descriptions/-C2-2-3-Modified-immediate-constants-in-A64-Advanced-SIMD-instructions?lang=en#modified_immediate_constants_in_a64advsimd_fp">Modified immediate constants in A64 Advanced SIMD instructions</a>
+
+- <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C2-About-the-A64-Instruction-Descriptions/-C2-2-General-information-about-the-A64-instruction-descriptions/-C2-2-4-Modified-immediate-constants-in-A64-floating-point-instructions?lang=en#cjafafai" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C2-About-the-A64-Instruction-Descriptions/-C2-2-General-information-about-the-A64-instruction-descriptions/-C2-2-4-Modified-immediate-constants-in-A64-floating-point-instructions?lang=en#cjafafai">Modified immediate constants in A64 floating-point instructions</a>
+
+</div>

@@ -1,0 +1,7 @@
+#### ​K11.1 Introduction
+
+#### K11.1 Introduction
+
+The exact rules for the insertion of barriers into code sequences is a complicated subject, and this appendix describes many of the corner cases and behaviors that are possible in an implementation of the Arm architecture.
+
+This appendix is to help programmers, hardware design engineers, and validation engineers understand the need for the different kinds of barriers.

@@ -1,0 +1,44 @@
+##### ​J1.3.219
+AArch32_S2HasPermissionsFault
+
+##### J1.3.219 AArch32_S2HasPermissionsFault
+
+<div>
+
+    // AArch32_S2HasPermissionsFault()
+    // ===============================
+    // Returns whether stage 2 access violates permissions of target memory
+    func AArch32_S2HasPermissionsFault(walkparams : S2TTWParams, perms : Permissions, memtype : MemType,
+                                       accdesc : AccessDescriptor) => boolean
+    begin
+        let r : bit = perms.s2ap[0];
+        let w : bit = perms.s2ap[1];
+        var x : bit;
+        var ux : bit;
+        var px : bit;
+        if IsFeatureImplemented(FEAT_XNX) then
+            case perms.s2xn::perms.s2xnx of
+                when ‘00’ => (px, ux) = ( r, r );
+                when ‘01’ => (px, ux) = (‘0’, r );
+                when ‘10’ => (px, ux) = (‘0’, ‘0’);
+                when ‘11’ => (px, ux) = ( r, ‘0’);
+            end;
+            x = if accdesc.el == EL0 then ux else px;
+        else
+            x = r AND NOT(perms.s2xn);
+        end;
+        if accdesc.acctype == AccessType_TTW then
+            return (walkparams.ptw == ‘1’ && memtype == MemType_Device) || r == ‘0’;
+        elsif accdesc.acctype == AccessType_IFETCH then
+            let constraint : Constraint = ConstrainUnpredictable(Unpredictable_INSTRDEVICE);
+            return (constraint == Constraint_FAULT && memtype == MemType_Device) || x == ‘0’;
+        elsif accdesc.acctype IN {AccessType_IC, AccessType_DC} then
+            return FALSE;
+        elsif accdesc.write then
+            return w == ‘0’;
+        else
+            return r == ‘0’;
+        end;
+    end;
+
+</div>

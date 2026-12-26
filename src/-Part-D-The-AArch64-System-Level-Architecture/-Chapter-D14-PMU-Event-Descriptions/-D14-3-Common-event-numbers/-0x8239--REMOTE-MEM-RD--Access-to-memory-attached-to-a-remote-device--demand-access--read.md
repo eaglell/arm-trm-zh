@@ -1,0 +1,6 @@
+##### ​0x8239, REMOTE_MEM_RD, Access
+to memory attached to a remote device, demand access, read
+
+##### `0x8239`, REMOTE_MEM_RD, Access to memory attached to a remote device, demand access, read
+
+The counter counts each access counted by <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-3-Common-event-numbers/-0x823B--REMOTE-MEM-RW--Access-to-memory-attached-to-a-remote-device--demand-access?lang=en#event_remote_mem_rw" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-3-Common-event-numbers/-0x823B--REMOTE-MEM-RW--Access-to-memory-attached-to-a-remote-device--demand-access?lang=en#event_remote_mem_rw">REMOTE_MEM_RW</a> that is a demand <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-1-Definitions/-D14-1-1-Definition-of-terms?lang=en#caceiega" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-1-Definitions/-D14-1-1-Definition-of-terms?lang=en#caceiega">Memory-read operation</a>.

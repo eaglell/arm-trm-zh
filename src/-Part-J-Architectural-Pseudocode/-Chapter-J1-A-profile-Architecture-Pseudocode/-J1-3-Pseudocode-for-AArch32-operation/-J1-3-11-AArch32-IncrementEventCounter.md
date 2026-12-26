@@ -1,0 +1,43 @@
+##### ​J1.3.11
+AArch32_IncrementEventCounter
+
+##### J1.3.11 AArch32_IncrementEventCounter
+
+<div>
+
+    // AArch32_IncrementEventCounter()
+    // ===============================
+    // Increment the specified event counter ‘idx’ by the specified amount ‘increment’.
+    // ‘Vm’ is the value event counter ‘idx-1’ is being incremented by if ‘idx’ is odd,
+    // zero otherwise.
+    // Returns the amount the counter was incremented by.
+    func AArch32_IncrementEventCounter(idx : integer, increment_in : integer, Vm : integer) => integer
+    begin
+        if HaveAArch64() then
+            // Force the counter to be incremented as a 64-bit counter.
+            return AArch64_IncrementEventCounter(idx, increment_in, Vm);
+        end;
+        // In this model, event counters in an AArch32-only implementation are 32 bits and
+        // the LP bits are RES0 in this model, even if FEAT_PMUv3p5 is implemented.
+        var old_value : integer;
+        var new_value : integer;
+        old_value = UInt(PMEVCNTR(idx));
+        let increment : integer = PMUCountValue(idx, increment_in, Vm);
+        new_value = old_value + increment;
+        PMEVCNTR(idx) = new_value[31:0];
+        let ovflw : integer{} = 32;
+        if old_value[64:ovflw] != new_value[64:ovflw] then
+            PMOVSSET()[idx] = ‘1’;
+            // Check for the CHAIN event from an even counter
+            if (idx[0] == ‘0’ && idx + 1 < NUM_PMU_COUNTERS &&
+                  (GetPMUCounterRange(idx) == GetPMUCounterRange(idx+1) ||
+                     ConstrainUnpredictableBool(Unpredictable_COUNT_CHAIN))) then
+                // If PMU counters idx and idx+1 are not in same range,
+                // it is CONSTRAINED UNPREDICTABLE if CHAIN event is counted
+                PMUEvent(PMU_EVENT_CHAIN, 1, idx + 1);
+            end;
+        end;
+        return increment;
+    end;
+
+</div>

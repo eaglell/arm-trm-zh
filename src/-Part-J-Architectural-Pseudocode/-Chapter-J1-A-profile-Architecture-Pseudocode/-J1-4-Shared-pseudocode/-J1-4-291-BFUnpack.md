@@ -1,0 +1,51 @@
+##### ​J1.4.291 BFUnpack
+
+##### J1.4.291 BFUnpack
+
+<div>
+
+    // BFUnpack()
+    // ==========
+    // Unpacks a BFloat16 or single-precision value into its type,
+    // sign bit and real number that it represents.
+    // The real number result has the correct sign for numbers and infinities,
+    // is very large in magnitude for infinities, and is 0.0 for NaNs.
+    // (These values are chosen to simplify the description of
+    // comparisons and conversions.)
+    func BFUnpack{N}(fpval : bits(N)) => (FPType, bit, real)
+    begin
+        assert N IN {16, 32};
+        var sign : bit;
+        var exp : bits(8);
+        var frac : bits(23);
+        if N == 16 then
+            sign   = fpval[15];
+            exp    = fpval[14:7];
+            frac   = fpval[6:0] :: Zeros{16};
+        else  // N == 32
+            sign   = fpval[31];
+            exp    = fpval[30:23];
+            frac   = fpval[22:0];
+        end;
+        var fptype : FPType;
+        var value : real;
+        if IsZero(exp) then
+            fptype = FPType_Zero;
+            value = 0.0;    // Fixed flush-to-zero
+        elsif IsOnes(exp) then
+            if IsZero(frac) then
+                fptype = FPType_Infinity;
+                value = 2.0^1000000;
+            else    // no SNaN for BF16 arithmetic
+                fptype = FPType_QNaN;
+                value = 0.0;
+            end;
+        else
+            fptype = FPType_Nonzero;
+            value = 2.0^(UInt(exp)-127) * (1.0 + Real(UInt(frac)) * 2.0^-23);
+        end;
+        if sign == ‘1’ then value = -value; end;
+        return (fptype, sign, value);
+    end;
+
+</div>

@@ -1,0 +1,28 @@
+##### ​D14.1.3 Counting events from shared
+components
+
+##### D14.1.3 Counting events from shared components
+
+There is no architectural concept of a *shared* component. However, when a cache, a bus, or any other system component that might generate countable events is implemented, and:
+
+- The extent of the first-order effects due to an event from that component are only applicable to a single PE, then the event is not shared.
+
+- Otherwise, the event is shared.
+
+Second-order effects are not considered when determining if an event is shared.
+
+If the cache is shared and the Effective value of <a href="/documentation/ddi0487/na/-Part-K-Appendixes/-Appendix-K14-Registers-Index/-K14-1-Introduction-and-register-disambiguation/-K14-1-1-Register-name-disambiguation-by-Execution-state?lang=en#cihhcaec" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-K-Appendixes/-Appendix-K14-Registers-Index/-K14-1-Introduction-and-register-disambiguation/-K14-1-1-Register-name-disambiguation-by-Execution-state?lang=en#cihhcaec">PMEVTYPER&lt;n&gt;</a>.MT for the counter is `0b0`, then the counter counts only events Attributable to the PE counting the event. For a multithreaded processor implementation, if the cache is shared by PEs other than the PEs in the multithreaded processor and the Effective value of <a href="/documentation/ddi0487/na/-Part-K-Appendixes/-Appendix-K14-Registers-Index/-K14-1-Introduction-and-register-disambiguation/-K14-1-1-Register-name-disambiguation-by-Execution-state?lang=en#cihhcaec" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-K-Appendixes/-Appendix-K14-Registers-Index/-K14-1-Introduction-and-register-disambiguation/-K14-1-1-Register-name-disambiguation-by-Execution-state?lang=en#cihhcaec">PMEVTYPER&lt;n&gt;</a>.MT for the counter is `0b1`, the counter counts only events Attributable to PEs in the multithreaded processor. In all other cases, it is <span class="small">IMPLEMENTATION DEFINED</span> whether only events Attributable to the PE counting the event or all events are counted and might depend on the Effective value of <a href="/documentation/ddi0487/na/-Part-K-Appendixes/-Appendix-K14-Registers-Index/-K14-1-Introduction-and-register-disambiguation/-K14-1-1-Register-name-disambiguation-by-Execution-state?lang=en#cihhcaec" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-K-Appendixes/-Appendix-K14-Registers-Index/-K14-1-Introduction-and-register-disambiguation/-K14-1-1-Register-name-disambiguation-by-Execution-state?lang=en#cihhcaec">PMEVTYPER&lt;n&gt;</a>.MT.
+
+If an implementation uses shared caching structures for GCS data and translations, the implementation might be capable of separately tracking the <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D11-The-Guarded-Control-Stack/-D11-3-Procedure-returns?lang=en#mdterm_gcs_data_access" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D11-The-Guarded-Control-Stack/-D11-3-Procedure-returns?lang=en#mdterm_gcs_data_access">Guarded Control Stack data access</a>es and their translations in the caches and TLBs. See <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-1-Definitions/-D14-1-4-Tracking-the-Guarded-Control-Stack-data-accesses?lang=en#babbjcifc2" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-1-Definitions/-D14-1-4-Tracking-the-Guarded-Control-Stack-data-accesses?lang=en#babbjcifc2">Tracking the Guarded Control Stack data accesses</a> for more information.
+
+> <span class="documents-figcap"> Example D14-4 First and second order effects of a cache miss in a multiple-PE implementation </span>
+>
+> <div>
+>
+> </div>
+>
+> In an implementation that consists of two PEs, each with its own L1 cache, a cache miss by one of the PEs is a first-order effect of an access to its cache. Any snoop that is performed on the L1 cache of the other PE in the implementation as a result of that cache miss is a second order effect.
+
+> #### Note
+>
+> Shared events are inherently linked to microarchitectures and so the implementer must make an informed decision about how such events are implemented.

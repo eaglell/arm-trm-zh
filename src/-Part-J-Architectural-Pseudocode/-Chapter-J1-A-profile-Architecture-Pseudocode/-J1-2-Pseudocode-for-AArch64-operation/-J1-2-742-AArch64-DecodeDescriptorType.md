@@ -1,0 +1,47 @@
+##### ​J1.2.742
+AArch64_DecodeDescriptorType
+
+##### J1.2.742 AArch64_DecodeDescriptorType
+
+<div>
+
+    // AArch64_DecodeDescriptorType()
+    // ==============================
+    // Determine whether the descriptor is a page, block or table
+    func AArch64_DecodeDescriptorType{N}(descriptor : bits(N), d128 : bit, ds : bit,
+                                         tgx : TGx, level : integer) => DescriptorType
+    begin
+        if descriptor[0] == ‘0’ then
+            return DescriptorType_Invalid;
+        elsif d128 == ‘1’ then
+            let skl : bits(2) = descriptor[110:109];
+            if tgx IN {TGx_16KB, TGx_64KB} && UInt(skl) == 3 then
+                return DescriptorType_Invalid;
+            end;
+            let effective_level : integer = level + UInt(skl);
+            if effective_level > FINAL_LEVEL then
+                return DescriptorType_Invalid;
+            elsif effective_level == FINAL_LEVEL then
+                return DescriptorType_Leaf;
+            else
+                return DescriptorType_Table;
+            end;
+        else
+            if descriptor[1] == ‘1’ then
+                if level == FINAL_LEVEL then
+                    return DescriptorType_Leaf;
+                else
+                    return DescriptorType_Table;
+                end;
+            elsif descriptor[1] == ‘0’ then
+                if AArch64_BlockDescSupported(d128, ds, tgx, level) then
+                    return DescriptorType_Leaf;
+                else
+                    return DescriptorType_Invalid;
+                end;
+            end;
+            unreachable;
+        end;
+    end;
+
+</div>

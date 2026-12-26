@@ -1,0 +1,26 @@
+##### ​J1.3.31
+AArch32_TakeVirtualIRQException
+
+##### J1.3.31 AArch32_TakeVirtualIRQException
+
+<div>
+
+    // AArch32_TakeVirtualIRQException()
+    // =================================
+    noreturn func AArch32_TakeVirtualIRQException()
+    begin
+        assert PSTATE.EL IN {EL0, EL1} && EL2Enabled();
+        if ELUsingAArch32(EL2) then   // Virtual IRQs enabled if TGE==0 and IMO==1
+            assert HCR().TGE == ‘0’ && HCR().IMO == ‘1’;
+        else
+            assert HCR_EL2().TGE == ‘0’ && HCR_EL2().IMO == ‘1’;
+        end;
+        // Check if routed to AArch64 state
+        if PSTATE.EL == EL0 && !ELUsingAArch32(EL1) then AArch64_TakeVirtualIRQException(); end;
+        let preferred_exception_return :  bits(32) = ThisInstrAddr{32}();
+        let vect_offset : integer = 0x18;
+        let lr_offset : integer   = 4;
+        AArch32_EnterMode(M32_IRQ, preferred_exception_return, lr_offset, vect_offset);
+    end;
+
+</div>

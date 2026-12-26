@@ -1,0 +1,15 @@
+##### ​B2.6.2 数据内存屏障
+
+##### B2.6.2 数据内存屏障
+
+`DMB` 指令是一条内存屏障指令，用于确保屏障之前的内存访问与屏障之后的内存访问之间的相对顺序。`DMB` 指令并不确保其所保证相对顺序的任何内存访问的完成。
+
+`DMB` 指令的完整定义已在<a href="/documentation/ddi0487/na/-Part-B-The-AArch64-Application-Level-Architecture/-Chapter-B2-The-AArch64-Application-Level-Memory-Model/-B2-3-Ordering-requirements-defined-by-the-formal-concurrency-model?lang=en#beifddeh" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-B-The-AArch64-Application-Level-Architecture/-Chapter-B2-The-AArch64-Application-Level-Memory-Model/-B2-3-Ordering-requirements-defined-by-the-formal-concurrency-model?lang=en#beifddeh">形式并发模型定义的排序要求</a>中正式给出，此处对 `DMB` 指令的介绍无意与该节内容相抵触。
+
+`DMB` 指令的基本原则是：在由作为 `DMB` 指令参数给出的 `DMB` 选项指定受影响的那些内存访问之间引入顺序。`DMB` 指令确保：对于执行该 `DMB` 指令的 PE，在程序顺序上位于 `DMB` 指令之前的所有受影响的内存访问，以及在 `DMB` 选项所要求的范围内、由其他 PE 产生的且在该 PE 执行 `DMB` 指令之前已被其观察到的内存访问，在程序顺序上位于 `DMB` 指令之后的任何受影响的内存访问被某个 PE 观察到之前，已按 `DMB` 选项所要求的范围被该 PE 观察到。
+
+`DMB` 指令的使用会在指令的<a href="/documentation/ddi0487/na/-Part-B-The-AArch64-Application-Level-Architecture/-Chapter-B2-The-AArch64-Application-Level-Memory-Model/-B2-3-Ordering-requirements-defined-by-the-formal-concurrency-model/-B2-3-1-Basic-definitions?lang=en#term_memory_effect" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-B-The-AArch64-Application-Level-Architecture/-Chapter-B2-The-AArch64-Application-Level-Memory-Model/-B2-3-Ordering-requirements-defined-by-the-formal-concurrency-model/-B2-3-1-Basic-definitions?lang=en#term_memory_effect">内存效应</a>之间建立顺序，如 <a href="/documentation/ddi0487/na/-Part-B-The-AArch64-Application-Level-Architecture/-Chapter-B2-The-AArch64-Application-Level-Memory-Model/-B2-3-Ordering-requirements-defined-by-the-formal-concurrency-model/-B2-3-7-Ordering-relations?lang=en#chdbfffg" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-B-The-AArch64-Application-Level-Architecture/-Chapter-B2-The-AArch64-Application-Level-Memory-Model/-B2-3-Ordering-requirements-defined-by-the-formal-concurrency-model/-B2-3-7-Ordering-relations?lang=en#chdbfffg">Barrier-ordered-before</a> 的定义中所述。
+
+`DMB` 指令仅影响内存访问以及数据缓存和统一缓存维护指令的操作，参见 <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D7-The-AArch64-System-Level-Memory-Model/-D7-5-Cache-support/-D7-5-9-A64-Cache-maintenance-instructions?lang=en#chdbfich" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D7-The-AArch64-System-Level-Memory-Model/-D7-5-Cache-support/-D7-5-9-A64-Cache-maintenance-instructions?lang=en#chdbfich">A64 缓存维护指令</a>。它对 PE 上执行的其他任何指令的顺序没有影响。
+
+`DMB` 指令操作的伪代码函数为 <a href="/documentation/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-4-Shared-pseudocode/-J1-4-446-DataMemoryBarrier?lang=en#asl_func_datamemorybarrier_1" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-4-Shared-pseudocode/-J1-4-446-DataMemoryBarrier?lang=en#asl_func_datamemorybarrier_1"><code>DataMemoryBarrier</code></a>`()`.

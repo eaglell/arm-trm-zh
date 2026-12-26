@@ -1,0 +1,32 @@
+##### ​J1.4.71 DebugRestorePSR
+
+##### J1.4.71 DebugRestorePSR
+
+<div>
+
+    // DebugRestorePSR()
+    // =================
+    func DebugRestorePSR()
+    begin
+        // PSTATE.[N,Z,C,V,Q,GE,SS,D,A,I,F] are not observable and ignored in Debug state, so
+        // behave as if UNKNOWN.
+        if UsingAArch32() then
+            let spsr : bits(32) = SPSR_curr();
+            SetPSTATEFromPSR{32}(spsr);
+            PSTATE.[N, Z, C, V, Q, GE, SS, A, I, F] = ARBITRARY : bits(13);
+            //  In AArch32, all instructions are T32 and unconditional.
+            PSTATE.IT = ‘00000000’;
+            PSTATE.T = ‘1’;        // PSTATE.J is RES0
+            DLR() = ARBITRARY : bits(32);
+            DSPSR() = ARBITRARY : bits(32);
+        else
+            let spsr : bits(64) = SPSR_ELx();
+            SetPSTATEFromPSR{64}(spsr);
+            PSTATE.[N, Z, C, V, SS, D, A, I, F] = ARBITRARY : bits(9);
+            DLR_EL0() = ARBITRARY : bits(64);
+            DSPSR_EL0() = ARBITRARY : bits(64);
+        end;
+        UpdateEDSCRFields();                                // Update EDSCR PE state flags
+    end;
+
+</div>

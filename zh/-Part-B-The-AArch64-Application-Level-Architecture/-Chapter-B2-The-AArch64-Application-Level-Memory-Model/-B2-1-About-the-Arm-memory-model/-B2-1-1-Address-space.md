@@ -1,0 +1,25 @@
+##### ​B2.1.1 地址空间
+
+##### B2.1.1 地址空间
+
+地址计算使用 64 位寄存器执行。
+
+但是，监管软件（supervisory software）可以将地址高 8 位配置为用作标记（tag），如 <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D8-The-AArch64-Virtual-Memory-System-Architecture/-D8-8-Address-tagging?lang=en#mdsec_address_tagging" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D8-The-AArch64-Virtual-Memory-System-Architecture/-D8-8-Address-tagging?lang=en#mdsec_address_tagging">地址标记</a>中所述。如果这样做，地址位\[63:56\]：
+
+- 在判定地址是否有效时不被考虑。
+
+- 决不会传播到程序计数器（Program Counter）。
+
+监管软件决定有效的地址范围。访问一个无效的地址将产生 <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D8-The-AArch64-Virtual-Memory-System-Architecture/-D8-15-Memory-aborts?lang=en#aa64_mmu_fault" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D8-The-AArch64-Virtual-Memory-System-Architecture/-D8-15-Memory-aborts?lang=en#aa64_mmu_fault">MMU 故障</a>。
+
+指令的<a href="/documentation/ddi0487/na/-Part-K-Appendixes/Glossary?lang=en#babfdijc" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-K-Appendixes/Glossary?lang=en#babfdijc">简单顺序执行</a>（Simple sequential execution）可能会溢出有效地址范围。更多信息另见 <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D7-The-AArch64-System-Level-Memory-Model/-D7-2-Address-space/-D7-2-1-Virtual-address-space-overflow?lang=en#chdbfcda" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D7-The-AArch64-System-Level-Memory-Model/-D7-2-Address-space/-D7-2-1-Virtual-address-space-overflow?lang=en#chdbfcda">虚拟地址空间溢出</a>。
+
+内存访问使用 <a href="/documentation/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-2-Pseudocode-for-AArch64-operation/-J1-2-315-Mem?lang=en#asl_accessor_mem_3" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-2-Pseudocode-for-AArch64-operation/-J1-2-315-Mem?lang=en#asl_accessor_mem_3"><code>Mem</code></a>`()` 函数。该函数执行所需类型的访问。如果监管软件将地址高 8 位配置为用作标记，则地址高 8 位被忽略。
+
+<a href="/documentation/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-4-Shared-pseudocode/-J1-4-398-AccessType?lang=en#asl_type_accesstype" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-4-Shared-pseudocode/-J1-4-398-AccessType?lang=en#asl_type_accesstype"><code>AccessType</code></a> 定义了不同的访问类型和属性。
+
+> #### 注
+>
+> - <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D7-The-AArch64-System-Level-Memory-Model?lang=en#beididbi" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D7-The-AArch64-System-Level-Memory-Model?lang=en#beididbi">AArch64 系统级内存模型</a>和 <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D8-The-AArch64-Virtual-Memory-System-Architecture?lang=en#caciiijc" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D8-The-AArch64-Virtual-Memory-System-Architecture?lang=en#caciiijc">AArch64 虚拟内存系统架构</a>包含对应用程序透明的内存系统特性的描述，包括内存访问、地址转换、内存维护指令、对齐检查及相关的故障处理。这些章节还包含这些操作的伪代码描述。
+>
+> - 有关与内存访问相关的伪代码的信息，另见 <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D7-The-AArch64-System-Level-Memory-Model/-D7-8-Pseudocode-description-of-general-memory-System-instructions/-D7-8-2-Basic-memory-access?lang=en#chdcajhi" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D7-The-AArch64-System-Level-Memory-Model/-D7-8-Pseudocode-description-of-general-memory-System-instructions/-D7-8-2-Basic-memory-access?lang=en#chdcajhi">基本内存访问</a>、<a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D7-The-AArch64-System-Level-Memory-Model/-D7-8-Pseudocode-description-of-general-memory-System-instructions/-D7-8-4-Unaligned-memory-access?lang=en#chdbffib" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D7-The-AArch64-System-Level-Memory-Model/-D7-8-Pseudocode-description-of-general-memory-System-instructions/-D7-8-4-Unaligned-memory-access?lang=en#chdbffib">非对齐内存访问</a>和 <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D7-The-AArch64-System-Level-Memory-Model/-D7-8-Pseudocode-description-of-general-memory-System-instructions/-D7-8-3-Aligned-memory-access?lang=en#chdgbhhc" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D7-The-AArch64-System-Level-Memory-Model/-D7-8-Pseudocode-description-of-general-memory-System-instructions/-D7-8-3-Aligned-memory-access?lang=en#chdgbhhc">对齐内存访问</a>。

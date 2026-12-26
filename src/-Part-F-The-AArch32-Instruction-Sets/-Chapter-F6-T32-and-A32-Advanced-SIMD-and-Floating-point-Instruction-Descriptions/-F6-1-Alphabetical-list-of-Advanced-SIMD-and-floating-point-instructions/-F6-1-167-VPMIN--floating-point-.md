@@ -1,0 +1,173 @@
+##### ​F6.1.167 VPMIN
+(floating-point)
+
+##### F6.1.167 VPMIN (floating-point)
+
+Vector Pairwise Minimum (floating-point)
+
+Vector Pairwise Minimum compares adjacent pairs of elements in two doubleword vectors, and copies the smaller of each pair into the corresponding element in the destination doubleword vector.
+
+Depending on settings in the <a href="/documentation/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G8-AArch32-System-Register-Descriptions/-G8-2-General-system-control-registers/-G8-2-33-CPACR--Architectural-Feature-Access-Control-Register?lang=en#reg_aarch32_cpacr" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G8-AArch32-System-Register-Descriptions/-G8-2-General-system-control-registers/-G8-2-33-CPACR--Architectural-Feature-Access-Control-Register?lang=en#reg_aarch32_cpacr">CPACR</a>, <a href="/documentation/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G8-AArch32-System-Register-Descriptions/-G8-2-General-system-control-registers/-G8-2-120-NSACR--Non-Secure-Access-Control-Register?lang=en#reg_aarch32_nsacr" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G8-AArch32-System-Register-Descriptions/-G8-2-General-system-control-registers/-G8-2-120-NSACR--Non-Secure-Access-Control-Register?lang=en#reg_aarch32_nsacr">NSACR</a>, and <a href="/documentation/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G8-AArch32-System-Register-Descriptions/-G8-2-General-system-control-registers/-G8-2-64-HCPTR--Hyp-Architectural-Feature-Trap-Register?lang=en#reg_aarch32_hcptr" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G8-AArch32-System-Register-Descriptions/-G8-2-General-system-control-registers/-G8-2-64-HCPTR--Hyp-Architectural-Feature-Trap-Register?lang=en#reg_aarch32_hcptr">HCPTR</a> registers, and the Security state and PE mode in which the instruction is executed, an attempt to execute the instruction might be <span class="small">UNDEFINED</span>, or trapped to Hyp mode. For more information, see <a href="/documentation/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G1-The-AArch32-System-Level-Programmers--Model/-G1-21-Advanced-SIMD-and-floating-point-support/-G1-21-2-Enabling-Advanced-SIMD-and-floating-point-support?lang=en#cihiddff" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G1-The-AArch32-System-Level-Programmers--Model/-G1-21-Advanced-SIMD-and-floating-point-support/-G1-21-2-Enabling-Advanced-SIMD-and-floating-point-support?lang=en#cihiddff">Enabling Advanced SIMD and floating-point support</a>.
+
+It has encodings from the following instruction sets: A32 (<a href="/documentation/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F6-T32-and-A32-Advanced-SIMD-and-Floating-point-Instruction-Descriptions/-F6-1-Alphabetical-list-of-Advanced-SIMD-and-floating-point-instructions/-F6-1-167-VPMIN--floating-point-?lang=en#isa_vpmin_f_iclass_a1" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F6-T32-and-A32-Advanced-SIMD-and-Floating-point-Instruction-Descriptions/-F6-1-Alphabetical-list-of-Advanced-SIMD-and-floating-point-instructions/-F6-1-167-VPMIN--floating-point-?lang=en#isa_vpmin_f_iclass_a1">A1</a>) and T32 (<a href="/documentation/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F6-T32-and-A32-Advanced-SIMD-and-Floating-point-Instruction-Descriptions/-F6-1-Alphabetical-list-of-Advanced-SIMD-and-floating-point-instructions/-F6-1-167-VPMIN--floating-point-?lang=en#isa_vpmin_f_iclass_t1" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F6-T32-and-A32-Advanced-SIMD-and-Floating-point-Instruction-Descriptions/-F6-1-Alphabetical-list-of-Advanced-SIMD-and-floating-point-instructions/-F6-1-167-VPMIN--floating-point-?lang=en#isa_vpmin_f_iclass_t1">T1</a>).
+
+###### A1
+
+<div class="documents-fignone">
+
+<div>
+
+<a href="" class="documents-figcap"></a>
+
+</div>
+
+<img src="https://documentation-service.arm.com/static/6b23e308104f53664ed89ba0?token=" class="document-resource" data-document-resource-id="6b23e308104f53664ed89ba0" />
+
+</div>
+
+###### Encoding
+
+<div>
+
+    VPMIN{<c>}{<q>}.<dt>  {<Dd>, }<Dn>, <Dm>
+
+</div>
+
+###### Decode for this encoding
+
+<div>
+
+    if sz == ‘1’ && !IsFeatureImplemented(FEAT_FP16) then Undefined(); end;
+    let maximum : boolean = (op == ‘0’);
+    let esize : integer{} = 32 >> UInt(sz);
+    let elements : integer = 64 DIV esize;
+    let d : integer = UInt(D::Vd);
+    let n : integer = UInt(N::Vn);
+    let m : integer = UInt(M::Vm);
+
+</div>
+
+###### T1
+
+<div class="documents-fignone">
+
+<div>
+
+<a href="" class="documents-figcap"></a>
+
+</div>
+
+<img src="https://documentation-service.arm.com/static/6b23e308104f53664ed89fb1?token=" class="document-resource" data-document-resource-id="6b23e308104f53664ed89fb1" />
+
+</div>
+
+###### Encoding
+
+<div>
+
+    VPMIN{<c>}{<q>}.<dt>  {<Dd>, }<Dn>, <Dm>
+
+</div>
+
+###### Decode for this encoding
+
+<div>
+
+    if sz == ‘1’ && !IsFeatureImplemented(FEAT_FP16) then Undefined(); end;
+    if sz == ‘1’ && InITBlock() then UnpredictableProcedure(); end;
+    let maximum : boolean = (op == ‘0’);
+    let esize : integer{} = 32 >> UInt(sz);
+    let elements : integer = 64 DIV esize;
+    let d : integer = UInt(D::Vd);
+    let n : integer = UInt(N::Vn);
+    let m : integer = UInt(M::Vm);
+
+</div>
+
+###### <span class="small">CONSTRAINED UNPREDICTABLE</span> behavior
+
+If `sz == '1' && InITBlock()`, then one of the following behaviors must occur:
+
+- The instruction is <span class="small">UNDEFINED</span>.
+
+- The instruction executes as if it passes the Condition code check.
+
+- The instruction executes as NOP. This means it behaves as if it fails the Condition code check.
+
+###### Assembler Symbols
+
+\<c\>  
+<a href="" id="isa_vpmin_f_al_option__3">​</a>
+
+For the “A1” variant: see <a href="/documentation/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F1-About-the-T32-and-A32-Instruction-Descriptions/-F1-2-Standard-assembler-syntax-fields?lang=en#babbefhf" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F1-About-the-T32-and-A32-Instruction-Descriptions/-F1-2-Standard-assembler-syntax-fields?lang=en#babbefhf">Standard assembler syntax fields</a>. This encoding must be unconditional.
+
+<a href="" id="isa_vpmin_f_al_option__6">​</a>
+
+For the “T1” variant: see <a href="/documentation/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F1-About-the-T32-and-A32-Instruction-Descriptions/-F1-2-Standard-assembler-syntax-fields?lang=en#babbefhf" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F1-About-the-T32-and-A32-Instruction-Descriptions/-F1-2-Standard-assembler-syntax-fields?lang=en#babbefhf">Standard assembler syntax fields</a>.
+
+<!-- -->
+
+\<q\>  
+<a href="" id="isa_vpmin_f_qw_option">​</a> <a href="" id="isa_vpmin_f_qn_option">​</a>
+
+See <a href="/documentation/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F1-About-the-T32-and-A32-Instruction-Descriptions/-F1-2-Standard-assembler-syntax-fields?lang=en#babbefhf" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F1-About-the-T32-and-A32-Instruction-Descriptions/-F1-2-Standard-assembler-syntax-fields?lang=en#babbefhf">Standard assembler syntax fields</a>.
+
+<!-- -->
+
+\<dt\>  
+<a href="" id="isa_vpmin_f_dt_option__5">​</a>
+
+Is the data type for the elements of the vectors, encoded in “sz”:
+
+| **sz** | **\<dt\>** |
+|--------|------------|
+| `0`    | `F32`      |
+| `1`    | `F16`      |
+
+<!-- -->
+
+\<Dd\>  
+<a href="" id="isa_vpmin_f_d_vd">​</a>
+
+Is the 64-bit name of the SIMD&FP destination register, encoded in the “D:Vd” field.
+
+<!-- -->
+
+\<Dn\>  
+<a href="" id="isa_vpmin_f_n_vn">​</a>
+
+Is the 64-bit name of the first SIMD&FP source register, encoded in the “N:Vn” field.
+
+<!-- -->
+
+\<Dm\>  
+<a href="" id="isa_vpmin_f_m_vm">​</a>
+
+Is the 64-bit name of the second SIMD&FP source register, encoded in the “M:Vm” field.
+
+###### Operation
+
+<div>
+
+    if ConditionPassed() then
+        EncodingSpecificOperations();
+        CheckAdvSIMDEnabled();
+        var dest : bits(64);
+        let fpcr : FPCR_Type = StandardFPCR();
+        let h : integer = elements DIV 2;
+        for e = 0 to h-1 do
+            var op1elt : bits(esize) = GetElem{esize, 64}(D(n), 2*e);
+            var op2elt : bits(esize) = GetElem{esize, 64}(D(n), 2*e+1);
+            let res1 : bits(esize) = (if maximum then FPMax{esize}(op1elt, op2elt, fpcr)
+                                      else FPMin{esize}(op1elt, op2elt, fpcr));
+            dest = SetElem{64, esize}(dest, e, res1);
+            op1elt = GetElem{esize, 64}(D(m), 2*e);
+            op2elt = GetElem{esize, 64}(D(m), 2*e+1);
+            let res2 : bits(esize) = (if maximum then FPMax{esize}(op1elt, op2elt, fpcr)
+                                      else FPMin{esize}(op1elt, op2elt, fpcr));
+            dest = SetElem{64, esize}(dest, e+h, res2);
+        end;
+        D(d) = dest;
+    end;
+
+</div>

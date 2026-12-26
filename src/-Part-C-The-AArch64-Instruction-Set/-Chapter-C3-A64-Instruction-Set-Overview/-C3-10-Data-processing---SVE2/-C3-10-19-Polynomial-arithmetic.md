@@ -1,0 +1,31 @@
+##### ​C3.10.19 Polynomial arithmetic
+
+##### C3.10.19 Polynomial arithmetic
+
+The polynomial arithmetic instructions support polynomial arithmetic over \[0, 1\], where exclusive-OR takes the place of addition. The instructions can be used in applications such as CRC calculations, AES-GCM, elliptic curve cryptography, Diffie-Hellman key exchange, and others.
+
+The `PMUL` and widening `PMLAL`, `PMULL`, `PMULLB`, and `PMULLT` instructions perform polynomial multiplication over \[0,1\]. `PMLAL` additionally performs a bitwise exclusive-OR of the multiplication result on the element in the destination vector.
+
+The `PMULLB` and `PMULLT` instructions read the source operands from either the even-numbered (bottom) or odd-numbered (top) elements, respectively. The widened results are placed in the double-width destination elements that overlap with the corresponding source elements.
+
+The multi-vector `PMLAL` and `PMULL` instructions produce results in two destination vectors. The double-width results calculated from even-numbered source elements are placed in the first destination vector, while the double-width results calculated from odd-numbered source elements are placed in the second destination vector.
+
+The `EORBT` and `EORTB` instructions operate on the even-numbered elements of the first source vector register and the odd-numbered elements of the second source vector register. The result is either placed in the even-numbered elements of the destination vector, leaving the odd-numbered elements unchanged, or placed in the odd-numbered elements of the destination vector, leaving the even-numbered elements unchanged.
+
+These instructions are unpredicated.
+
+<div>
+
+| Mnemonic | Instruction                                          | See                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+|----------|------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `EORBT`  | Interleaving exclusive-OR (bottom, top)              | <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C8-SVE-Instruction-Descriptions/-C8-2-Alphabetical-list-of-SVE-instructions/-C8-2-142-EORBT?lang=en#isa_eorbt_z_zz" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C8-SVE-Instruction-Descriptions/-C8-2-Alphabetical-list-of-SVE-instructions/-C8-2-142-EORBT?lang=en#isa_eorbt_z_zz">EORBT</a>       |
+| `EORTB`  | Interleaving exclusive-OR (top, bottom)              | <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C8-SVE-Instruction-Descriptions/-C8-2-Alphabetical-list-of-SVE-instructions/-C8-2-145-EORTB?lang=en#isa_eortb_z_zz" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C8-SVE-Instruction-Descriptions/-C8-2-Alphabetical-list-of-SVE-instructions/-C8-2-145-EORTB?lang=en#isa_eortb_z_zz">EORTB</a>       |
+| `PMLAL`  | Multi-vector polynomial multiply long and accumulate | <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C8-SVE-Instruction-Descriptions/-C8-2-Alphabetical-list-of-SVE-instructions/-C8-2-513-PMLAL?lang=en#isa_pmlal_mz_zzzw" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C8-SVE-Instruction-Descriptions/-C8-2-Alphabetical-list-of-SVE-instructions/-C8-2-513-PMLAL?lang=en#isa_pmlal_mz_zzzw">PMLAL</a> |
+| `PMUL`   | Polynomial multiply (unpredicated)                   | <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C8-SVE-Instruction-Descriptions/-C8-2-Alphabetical-list-of-SVE-instructions/-C8-2-516-PMUL?lang=en#isa_pmul_z_zz" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C8-SVE-Instruction-Descriptions/-C8-2-Alphabetical-list-of-SVE-instructions/-C8-2-516-PMUL?lang=en#isa_pmul_z_zz">PMUL</a>            |
+| `PMULL`  | Multi-vector polynomial multiply long                | <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C8-SVE-Instruction-Descriptions/-C8-2-Alphabetical-list-of-SVE-instructions/-C8-2-517-PMULL?lang=en#isa_pmull_mz_zzw" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C8-SVE-Instruction-Descriptions/-C8-2-Alphabetical-list-of-SVE-instructions/-C8-2-517-PMULL?lang=en#isa_pmull_mz_zzw">PMULL</a>   |
+| `PMULLB` | Polynomial multiply long (bottom)                    | <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C8-SVE-Instruction-Descriptions/-C8-2-Alphabetical-list-of-SVE-instructions/-C8-2-518-PMULLB?lang=en#isa_pmullb_z_zz" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C8-SVE-Instruction-Descriptions/-C8-2-Alphabetical-list-of-SVE-instructions/-C8-2-518-PMULLB?lang=en#isa_pmullb_z_zz">PMULLB</a>  |
+| `PMULLT` | Polynomial multiply long (top)                       | <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C8-SVE-Instruction-Descriptions/-C8-2-Alphabetical-list-of-SVE-instructions/-C8-2-519-PMULLT?lang=en#isa_pmullt_z_zz" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C8-SVE-Instruction-Descriptions/-C8-2-Alphabetical-list-of-SVE-instructions/-C8-2-519-PMULLT?lang=en#isa_pmullt_z_zz">PMULLT</a>  |
+
+Table C3-220 Polynomial arithmetic instructions
+
+</div>

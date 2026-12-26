@@ -1,0 +1,35 @@
+##### ​J1.2.236 FPClampScale
+
+##### J1.2.236 FPClampScale
+
+<div>
+
+    // FPClampScale()
+    // ==============
+    func FPClampScale{N}(op : bits(N), scale_in : integer) => integer
+    begin
+        assert N IN {16, 32, 64};
+        var E : integer;
+        var exp : integer;
+        case N of
+            when 16 =>
+                E = 5;
+                exp = UInt(op[14:10]);
+            when 32 =>
+                E = 8;
+                exp = UInt(op[30:23]);
+            when 64 =>
+                E = 11;
+                exp = UInt(op[62:52]);
+            otherwise =>
+                unreachable;
+        end;
+        let F : integer = N - (E + 1);
+        let emax : integer = (1 << E) - 1;
+        let min_scale : integer = -(F + 1);
+        let max_scale : integer = emax + (F + 1);
+        let scale : integer = Max(min_scale - exp, Min(scale_in, max_scale - exp));
+        return scale;
+    end;
+
+</div>

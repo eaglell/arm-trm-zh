@@ -1,0 +1,85 @@
+##### ​K10.9.2 Restore Debug registers
+
+##### K10.9.2 Restore Debug registers
+
+This section shows how to restore the registers that are used by an external debugger.
+
+    ; On entry, X0 points to a block of saved debug registers.
+    ; Returns the pointer beyond the block and corrupts R1-R3,R12.
+
+    RestoreDebugRegisters
+        ; (1) Lock OS Lock. The lock will already be set, but this write is included to ensure it
+        ; is locked.
+        MOV     X2,#1                       ; Lock the OS Lock. In AArch64 state, the OS Lock
+        MSR     OSLAR_EL1,X2                ; is writable via OSLAR.
+        ISB                                 ; Context synchronization event
+
+        MSR MDSCR_EL1, XZR                  ; Initialize MDSCR_EL1
+        
+        ; (2) Walk through the registers, restoring them
+        LDP     W1,W2,[X0],#8               ; Read { DTRRX,DTRTX }
+        MSR     OSDTRRX_EL1,X1              ; Restore DTRRX
+        MSR     OSDTRTX_EL1,X2              ; Restore DTRTX
+        LDP     W1,W12,[X0],#8              ; Read { ECCR, DSCR }
+        MSR     OSECCR_EL1,X1               ; Restore ECCR
+        [ AARCH32_SUPPORTED
+        LDP     W1,W2,[X0],#8               ; Read { VCR, CLAIM }
+        MSR     DBGVCR32_EL2,X1             ; Restore DBGVCR
+        MSR     DBGCLAIMSET_EL1,X2          ; Restore CLAIM - note, writes CLAIMSET
+        ]
+
+        ;; Macro for restoring a "register pair"
+        MACRO
+        RestoreRP $WB,$num,$exit
+        LDR     X3,[X0],#8                  ; Read { xVRn }
+        MSR     DBG$WB.VR$num._EL1,X3       ; Restore DBGxVRn
+        LDR     W3,[X0],#4                  ; Read { xCRn }
+        MSR     DBG$WB.CR$num._EL1,X3       ; Restore DBGxCRn
+        [ $num >= 1 :LAND: $num < 15
+        CMP     W1,#$num
+        BEQ     $exit
+        ]
+        MEND
+
+        ; (3) Breakpoints
+        MRS     X1,ID_AA64DFR0_EL1
+        UBFX    W1,W1,#12,#4                ; Extract BRPs field
+        MACRO
+        RestoreBRP $num                     ; Restore a Breakpoint Register Pair
+        RestoreRP  B,$num,RestoreDebugRegisters_Watchpoints
+        MEND
+        RestoreBRP 0
+        RestoreBRP 1
+        RestoreBRP 2
+        ;; and so on until ...
+        RestoreBRP 15
+
+    RestoreDebugRegisters_Watchpoints
+        ; (4) Watchpoints
+        MRS     X1,ID_AA64DFR0_EL1          ; Read DBGDIDR
+        UBFX    W1,W1,#20,#4                ; Extract WRPs field
+        MACRO
+        RestoreWRP $num                     ; Restore a Watchpoint Register Pair
+        RestoreRP  W,$num,RestoreDebugRegisters_Exit
+        MEND
+        RestoreWRP 0
+        RestoreWRP 1
+        RestoreWRP 2
+        ;; and so on until ...
+        RestoreWRP 15
+
+    RestoreDebugRegisters_Exit
+        MSR MDSCR_EL1, X12                  ; Restore DSCR
+        
+        ; (5) Clear the OS Lock. 
+        ISB
+        MOV     X2,#0                       ; Clear the OS Lock. In AArch64 state, the OS Lock
+        MSR     OSLAR_EL1,X2                ; is writable via OSLAR.
+
+        ; (6) A final ISB guarantees the restored register values are visible to subsequent
+        ; instructions. 
+        ISB
+
+        ; (7) Return the pointer to first word not read. This pointer is already in X0, so
+        ; all that is needed is to return from this function.
+        RET

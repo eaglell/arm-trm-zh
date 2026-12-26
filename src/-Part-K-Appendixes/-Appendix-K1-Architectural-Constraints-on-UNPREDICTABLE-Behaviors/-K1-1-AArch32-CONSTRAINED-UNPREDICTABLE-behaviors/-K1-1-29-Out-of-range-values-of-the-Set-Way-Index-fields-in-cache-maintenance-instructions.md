@@ -1,0 +1,20 @@
+##### ​K1.1.29 Out of range values of the
+Set/Way/Index fields in cache maintenance instructions
+
+##### K1.1.29 Out of range values of the Set/Way/Index fields in cache maintenance instructions
+
+In the cache maintenance by set/way instructions <a href="/documentation/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G8-AArch32-System-Register-Descriptions/-G8-2-General-system-control-registers/-G8-2-40-DCCISW--Data-Cache-line-Clean-and-Invalidate-by-Set-Way?lang=en#reg_aarch32_dccisw" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G8-AArch32-System-Register-Descriptions/-G8-2-General-system-control-registers/-G8-2-40-DCCISW--Data-Cache-line-Clean-and-Invalidate-by-Set-Way?lang=en#reg_aarch32_dccisw">DCCISW</a>, <a href="/documentation/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G8-AArch32-System-Register-Descriptions/-G8-2-General-system-control-registers/-G8-2-43-DCCSW--Data-Cache-line-Clean-by-Set-Way?lang=en#reg_aarch32_dccsw" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G8-AArch32-System-Register-Descriptions/-G8-2-General-system-control-registers/-G8-2-43-DCCSW--Data-Cache-line-Clean-by-Set-Way?lang=en#reg_aarch32_dccsw">DCCSW</a>, and <a href="/documentation/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G8-AArch32-System-Register-Descriptions/-G8-2-General-system-control-registers/-G8-2-45-DCISW--Data-Cache-line-Invalidate-by-Set-Way?lang=en#reg_aarch32_dcisw" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G8-AArch32-System-Register-Descriptions/-G8-2-General-system-control-registers/-G8-2-45-DCISW--Data-Cache-line-Invalidate-by-Set-Way?lang=en#reg_aarch32_dcisw">DCISW</a>, if any set/way/index argument is larger than the value supported by the implementation, then the behavior is <span class="small">CONSTRAINED UNPREDICTABLE</span> and one of the following occurs:
+
+- The instruction is <span class="small">UNDEFINED</span>.
+
+- The instruction performs cache maintenance on one of:
+
+  - No cache lines.
+
+  - A single arbitrary cache line.
+
+  - Multiple arbitrary cache lines.
+
+> #### Note
+>
+> This <span class="small">CONSTRAINED UNPREDICTABLE</span> behavior applies, also, to the A64 cache maintenance by set/way instructions <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C5-The-A64-System-Instruction-Class/-C5-3-A64-System-instructions-for-cache-maintenance/-C5-3-20-DC-CISW--Data-or-unified-Cache-line-Clean-and-Invalidate-by-Set-Way?lang=en#reg_aarch64_dc_cisw" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C5-The-A64-System-Instruction-Class/-C5-3-A64-System-instructions-for-cache-maintenance/-C5-3-20-DC-CISW--Data-or-unified-Cache-line-Clean-and-Invalidate-by-Set-Way?lang=en#reg_aarch64_dc_cisw">DC CISW</a>, <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C5-The-A64-System-Instruction-Class/-C5-3-A64-System-instructions-for-cache-maintenance/-C5-3-24-DC-CSW--Data-or-unified-Cache-line-Clean-by-Set-Way?lang=en#reg_aarch64_dc_csw" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C5-The-A64-System-Instruction-Class/-C5-3-A64-System-instructions-for-cache-maintenance/-C5-3-24-DC-CSW--Data-or-unified-Cache-line-Clean-by-Set-Way?lang=en#reg_aarch64_dc_csw">DC CSW</a>, and <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C5-The-A64-System-Instruction-Class/-C5-3-A64-System-instructions-for-cache-maintenance/-C5-3-37-DC-ISW--Data-or-unified-Cache-line-Invalidate-by-Set-Way?lang=en#reg_aarch64_dc_isw" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C5-The-A64-System-Instruction-Class/-C5-3-A64-System-instructions-for-cache-maintenance/-C5-3-37-DC-ISW--Data-or-unified-Cache-line-Invalidate-by-Set-Way?lang=en#reg_aarch64_dc_isw">DC ISW</a>.

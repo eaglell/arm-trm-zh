@@ -1,0 +1,8 @@
+##### ​B2.6.12 受保护控制栈
+屏障
+
+##### B2.6.12 受保护控制栈屏障
+
+<a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C6-A64-Base-Instruction-Descriptions/-C6-2-Alphabetical-list-of-A64-base-instructions/-C6-2-161-GCSB?lang=en#isa_gcsb" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C6-A64-Base-Instruction-Descriptions/-C6-2-Alphabetical-list-of-A64-base-instructions/-C6-2-161-GCSB?lang=en#isa_gcsb"><code>GCSB</code></a> 指令是一条屏障指令，用于产生 GCSB 事件。GCSB 事件在通用加载/存储访问与受保护控制栈（Guarded Control Stack）数据访问之间施加排序要求。更多信息参见 <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D11-The-Guarded-Control-Stack/-D11-10-Guarded-Control-Stack-data-accesses/-D11-10-1-Guarded-Control-Stack-data-access-behaviors?lang=en#babiebeda4" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D11-The-Guarded-Control-Stack/-D11-10-Guarded-Control-Stack-data-accesses/-D11-10-1-Guarded-Control-Stack-data-access-behaviors?lang=en#babiebeda4">受保护控制栈数据访问行为</a>。
+
+若未实现 <a href="/documentation/ddi0487/na/-Part-A-Arm-Architecture-Introduction-and-Overview/-Chapter-A2-A-profile-Architecture-Extensions/-A2-3-Armv9-A-architecture-extensions/-A2-3-5-The-Armv9-4-architecture-extension?lang=en#feat_feat_gcs" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-A-Arm-Architecture-Introduction-and-Overview/-Chapter-A2-A-profile-Architecture-Extensions/-A2-3-Armv9-A-architecture-extensions/-A2-3-5-The-Armv9-4-architecture-extension?lang=en#feat_feat_gcs">FEAT_GCS</a>，该指令作为 `NOP.` 执行。

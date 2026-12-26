@@ -1,0 +1,74 @@
+##### ​C5.4.13
+AT S1E2R, Address Translate Stage 1 EL2 Read
+
+##### C5.4.13 AT S1E2R, Address Translate Stage 1 EL2 Read
+
+The AT S1E2R characteristics are:
+
+Purpose  
+Performs stage 1 address translation as defined for EL2, with permissions as if reading from the given virtual address.
+
+When FEAT_RME is implemented, if the Effective value of <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D24-AArch64-System-Register-Descriptions/-D24-2-General-system-control-registers/-D24-2-174-SCR-EL3--Secure-Configuration-Register?lang=en#reg_aarch64_scr_el3" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D24-AArch64-System-Register-Descriptions/-D24-2-General-system-control-registers/-D24-2-174-SCR-EL3--Secure-Configuration-Register?lang=en#reg_aarch64_scr_el3">SCR_EL3</a>.{NSE, NS} is a reserved value, this instruction is <span class="small">UNDEFINED</span> at EL3.
+
+<!-- -->
+
+Configuration  
+This instruction is present only when FEAT_AA64 is implemented. Otherwise, direct accesses to AT S1E2R are <span class="small">UNDEFINED</span>.
+
+<!-- -->
+
+Attributes  
+AT S1E2R is a 64-bit System instruction.
+
+###### Field descriptions
+
+<div id="aarch64_at_s1e2r_fieldset_0_fieldset_diagram" class="documents-fignone">
+
+<div>
+
+<a href="" class="documents-figcap"></a>
+
+</div>
+
+<img src="https://documentation-service.arm.com/static/6b23e308104f53664ed89e2e?token=" class="document-resource" data-document-resource-id="6b23e308104f53664ed89e2e" />
+
+</div>
+
+<span id="field_aarch64_at_s1e2r_fieldset_0_ia">IA, bits \[63:0\]</span>  
+Input address for translation. The resulting address can be read from the <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D24-AArch64-System-Register-Descriptions/-D24-2-General-system-control-registers/-D24-2-147-PAR-EL1--Physical-Address-Register?lang=en#reg_aarch64_par_el1" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D24-AArch64-System-Register-Descriptions/-D24-2-General-system-control-registers/-D24-2-147-PAR-EL1--Physical-Address-Register?lang=en#reg_aarch64_par_el1">PAR_EL1</a>.
+
+If the address translation instructions are targeting a translation regime that is using AArch32, and so has a VA of only 32 bits, then VA\[63:32\] is <span class="small">RES0</span>.
+
+###### Executing AT S1E2R
+
+This system instruction is an alias of the SYS instruction.
+
+Accesses to this instruction use the following encodings in the System instruction encoding space:
+
+###### `AT S1E2R, <Xt>`
+
+| **op0** | **op1** | **CRn**  | **CRm**  | **op2** |
+|---------|---------|----------|----------|---------|
+| `'01'`  | `'100'` | `'0111'` | `'1000'` | `'000'` |
+
+    if !IsFeatureImplemented(FEAT_AA64) then
+        Undefined();
+    elsif PSTATE.EL == EL0 then
+        Undefined();
+    elsif PSTATE.EL == EL1 then
+        if EffectiveHCR_EL2_NVx() IN {'xx1'} then
+            AArch64_SystemAccessTrap(EL2, 0x18);
+        else
+            Undefined();
+        end;
+    elsif PSTATE.EL == EL2 then
+        AArch64_AT(X{64}(t), TranslationStage_1, EL2, ATAccess_Read);
+    elsif PSTATE.EL == EL3 then
+        if IsFeatureImplemented(FEAT_RME) && EffectiveSCR_EL3_NS() == '0' && EffectiveSCR_EL3_NSE() == '1' then
+            Undefined();
+        elsif !EL2Enabled() then
+            Undefined();
+        else
+            AArch64_AT(X{64}(t), TranslationStage_1, EL2, ATAccess_Read);
+        end;
+    end;

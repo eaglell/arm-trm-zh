@@ -1,0 +1,6 @@
+##### ​G2.1.1 Definition of a debugger in the
+context of self-hosted debug
+
+##### G2.1.1 Definition of a debugger in the context of self-hosted debug
+
+Within this chapter, *debugger* means that part of an operating system, or higher level of system software, that handles debug exceptions and programs the debug System registers. An operating system with rich application environments might provide debug services that support a debugger user interface executing at EL0. From the architectural perspective, the debug services are the debugger.

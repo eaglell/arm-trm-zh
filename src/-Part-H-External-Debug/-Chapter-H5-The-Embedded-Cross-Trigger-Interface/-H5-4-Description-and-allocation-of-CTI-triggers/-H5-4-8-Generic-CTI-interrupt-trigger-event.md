@@ -1,0 +1,18 @@
+##### ​H5.4.8 Generic CTI interrupt trigger
+event
+
+##### H5.4.8 Generic CTI interrupt trigger event
+
+This is an output trigger event from the CTI, and an input to an <span class="small">IMPLEMENTATION DEFINED</span> interrupt controller, and can transfer trigger events from the PE, trace units, or any other component attached to the CTI and CTM to software as an interrupt. The Generic CTI interrupt trigger event must be connected to the interrupt controller as an interrupt that can target the originating PE.
+
+> #### Note
+>
+> - Arm recommends that the Generic CTI interrupt trigger event is a private peripheral interrupt, but implementations might instead make this trigger event available as a shared peripheral interrupt or a local peripheral interrupt.
+>
+> - GICv3 reserves a private peripheral interrupt number for this interrupt.
+
+It is <span class="small">IMPLEMENTATION DEFINED</span> whether this trigger event is:
+
+- Self-acknowledging. This means that the debugger is not required to take any further action, and that the interrupt controller must treat the trigger event as a pulse or edge-triggered interrupt.
+
+- Acknowledged by the debugger. The debugger acknowledges the trigger event by writing 1 to <a href="/documentation/ddi0487/na/-Part-H-External-Debug/-Chapter-H9-External-Debug-Register-Descriptions/-H9-5-Cross-Trigger-Interface-registers/-H9-5-25-CTIINTACK--CTI-Output-Trigger-Acknowledge-register?lang=en#reg_ext_ctiintack" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-H-External-Debug/-Chapter-H9-External-Debug-Register-Descriptions/-H9-5-Cross-Trigger-Interface-registers/-H9-5-25-CTIINTACK--CTI-Output-Trigger-Acknowledge-register?lang=en#reg_ext_ctiintack">CTIINTACK</a>\[2\]. This means that the interrupt controller must treat the trigger event as a level-sensitive interrupt.

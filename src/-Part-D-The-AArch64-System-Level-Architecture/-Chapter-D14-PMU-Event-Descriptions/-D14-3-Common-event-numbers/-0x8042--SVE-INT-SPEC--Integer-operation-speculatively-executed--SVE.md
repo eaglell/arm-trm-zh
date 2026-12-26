@@ -1,0 +1,6 @@
+##### ​0x8042, SVE_INT_SPEC, Integer
+operation speculatively executed, SVE
+
+##### `0x8042`, SVE_INT_SPEC, Integer operation speculatively executed, SVE
+
+The counter counts each <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-1-Definitions/-D14-1-1-Definition-of-terms?lang=en#cacijece" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-1-Definitions/-D14-1-1-Definition-of-terms?lang=en#cacijece">speculatively executed</a> integer operation counted by <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-3-Common-event-numbers/-0x8043--ASE-SVE-INT-SPEC--Integer-operation-speculatively-executed--Advanced-SIMD-or-SVE?lang=en#event_ase_sve_int_spec" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-3-Common-event-numbers/-0x8043--ASE-SVE-INT-SPEC--Integer-operation-speculatively-executed--Advanced-SIMD-or-SVE?lang=en#event_ase_sve_int_spec">ASE_SVE_INT_SPEC</a> due to an SVE instruction.

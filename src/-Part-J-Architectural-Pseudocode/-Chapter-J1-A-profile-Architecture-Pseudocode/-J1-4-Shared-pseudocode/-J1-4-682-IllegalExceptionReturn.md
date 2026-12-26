@@ -1,0 +1,52 @@
+##### ​J1.4.682 IllegalExceptionReturn
+
+##### J1.4.682 IllegalExceptionReturn
+
+<div>
+
+    // IllegalExceptionReturn()
+    // ========================
+    readonly func IllegalExceptionReturn{N}(spsr : bits(N)) => boolean
+    begin
+        // Check for illegal return:
+        //   * To an unimplemented Exception level.
+        //   * To EL2 in Secure state, when SecureEL2 is not enabled.
+        //   * To EL0 using AArch64 state, with SPSR.M[0]==1.
+        //   * To AArch64 state with SPSR.M[1]==1.
+        //   * To AArch32 state with an illegal value of SPSR.M.
+        let (valid, target) : (boolean, bits(2)) = ELFromSPSR{N}(spsr);
+        if !valid then return TRUE; end;
+        // Check for return to higher Exception level.
+        if UInt(target) > UInt(PSTATE.EL) then return TRUE; end;
+        let spsr_mode_is_aarch32 : boolean = (spsr[4] == ‘1’);
+        // Check for illegal return:
+        //   * To EL1, EL2 or EL3 with register width specified in the SPSR different from the
+        //     Execution state used in the Exception level being returned to, as determined by
+        //     the SCR_EL3.RW or HCR_EL2.RW bits, or as configured from reset.
+        //   * To EL0 using AArch64 state when EL1 is using AArch32 state as determined by the
+        //     SCR_EL3.RW or HCR_EL2.RW bits or as configured from reset.
+        //   * To AArch64 state from AArch32 state (should be caught by above).
+        let (known, target_el_is_aarch32) : (boolean, boolean) = ELUsingAArch32K(target);
+        assert known || (target == EL0 && !ELUsingAArch32(EL1));
+        if known && spsr_mode_is_aarch32 != target_el_is_aarch32 then return TRUE; end;
+        // Check for illegal return from AArch32 to AArch64.
+        if UsingAArch32() && !spsr_mode_is_aarch32 then return TRUE; end;
+        // Check for illegal return to EL1 when HCR_EL2.TGE is set and when either of
+        // * SecureEL2 is enabled.
+        // * SecureEL2 is not enabled and EL1 is in Non-secure state.
+        if EL2Enabled() && target == EL1 && HCR_EL2().TGE == ‘1’ then
+            if (!IsSecureBelowEL3() || IsSecureEL2Enabled()) then return TRUE; end;
+        end;
+        // Check for an illegal return to EL1 by a Guest Hypervisor at EL1 when HCRX_EL2.NVTGE is set.
+        if (!Halted() && !Restarting() && PSTATE.EL == EL1 && spsr[3:2] == ‘01’ &&
+              EffectiveHCRX_EL2_NVTGE() == ‘1’ && NVHCR_EL2().TGE == ‘1’) then
+            return TRUE;
+        end;
+        if (IsFeatureImplemented(FEAT_GCS) && PSTATE.EXLOCK == ‘0’ &&
+              PSTATE.EL == target && GetCurrentEXLOCKEN()) then
+            return TRUE;
+        end;
+        return FALSE;
+    end;
+
+</div>

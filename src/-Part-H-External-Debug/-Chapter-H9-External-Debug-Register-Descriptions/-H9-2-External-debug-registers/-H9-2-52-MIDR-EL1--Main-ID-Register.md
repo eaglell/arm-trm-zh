@@ -1,0 +1,127 @@
+##### ​H9.2.52
+MIDR_EL1, Main ID Register
+
+##### H9.2.52 MIDR_EL1, Main ID Register
+
+The MIDR_EL1 characteristics are:
+
+Purpose  
+Provides identification information for the PE, including an implementer code for the device and a device ID number.
+
+<!-- -->
+
+Configuration  
+External register MIDR_EL1 bits \[31:0\] are architecturally mapped to AArch64 System register <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D24-AArch64-System-Register-Descriptions/-D24-2-General-system-control-registers/-D24-2-137-MIDR-EL1--Main-ID-Register?lang=en#reg_aarch64_midr_el1" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D24-AArch64-System-Register-Descriptions/-D24-2-General-system-control-registers/-D24-2-137-MIDR-EL1--Main-ID-Register?lang=en#reg_aarch64_midr_el1">MIDR_EL1[31:0]</a>.
+
+External register MIDR_EL1 bits \[31:0\] are architecturally mapped to AArch32 System register <a href="/documentation/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G8-AArch32-System-Register-Descriptions/-G8-2-General-system-control-registers/-G8-2-113-MIDR--Main-ID-Register?lang=en#reg_aarch32_midr" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G8-AArch32-System-Register-Descriptions/-G8-2-General-system-control-registers/-G8-2-113-MIDR--Main-ID-Register?lang=en#reg_aarch32_midr">MIDR[31:0]</a>.
+
+The power domain of MIDR_EL1 is <span class="small">IMPLEMENTATION DEFINED</span>.
+
+<!-- -->
+
+Attributes  
+MIDR_EL1 is a 32-bit register.
+
+###### Field descriptions
+
+<div id="ext_midr_el1_fieldset_0_fieldset_diagram" class="documents-fignone">
+
+<div>
+
+<a href="" class="documents-figcap"></a>
+
+</div>
+
+<img src="https://documentation-service.arm.com/static/6b23e30a104f53664ed8b293?token=" class="document-resource" data-document-resource-id="6b23e30a104f53664ed8b293" />
+
+</div>
+
+<span id="field_ext_midr_el1_fieldset_0_implementer">Implementer, bits \[31:24\]</span>  
+The Implementer code. This field must hold an implementer code that has been assigned by Arm.
+
+The value of this field is an <span class="small">IMPLEMENTATION DEFINED</span> choice of:
+
+| **Implementer** | **Meaning**                              |
+|-----------------|------------------------------------------|
+| `0x00`          | Reserved for software use.               |
+| `0x41`          | Arm Limited.                             |
+| `0x42`          | Broadcom Corporation.                    |
+| `0x43`          | Cavium Inc.                              |
+| `0x44`          | Digital Equipment Corporation.           |
+| `0x46`          | Fujitsu Ltd.                             |
+| `0x49`          | Infineon Technologies AG.                |
+| `0x4D`          | Motorola or Freescale Semiconductor Inc. |
+| `0x4E`          | NVIDIA Corporation.                      |
+| `0x50`          | Applied Micro Circuits Corporation.      |
+| `0x51`          | Qualcomm Inc.                            |
+| `0x56`          | Marvell International Ltd.               |
+| `0x69`          | Intel Corporation.                       |
+| `0xC0`          | Ampere Computing.                        |
+
+Arm can assign codes that are not published in this manual. All values not assigned by Arm are reserved and must not be used.
+
+Access to this field is RO.
+
+<!-- -->
+
+<span id="field_ext_midr_el1_fieldset_0_variant">Variant, bits \[23:20\]</span>  
+Variant number. Typically, this field is used to distinguish between different product variants, or major revisions of a product.
+
+This field has an <span class="small">IMPLEMENTATION DEFINED</span> value.
+
+Access to this field is RO.
+
+<!-- -->
+
+<span id="field_ext_midr_el1_fieldset_0_architecture">Architecture, bits \[19:16\]</span>  
+Architecture version.
+
+The value of this field is an <span class="small">IMPLEMENTATION DEFINED</span> choice of:
+
+| **Architecture** | **Meaning**                                                                 |
+|------------------|-----------------------------------------------------------------------------|
+| `'0001'`         | Armv4.                                                                      |
+| `'0010'`         | Armv4T.                                                                     |
+| `'0011'`         | Armv5 (obsolete).                                                           |
+| `'0100'`         | Armv5T.                                                                     |
+| `'0101'`         | Armv5TE.                                                                    |
+| `'0110'`         | Armv5TEJ.                                                                   |
+| `'0111'`         | Armv6.                                                                      |
+| `'1111'`         | Architectural features are individually identified in the ID\_\* registers. |
+
+All other values are reserved.
+
+Access to this field is RO.
+
+<!-- -->
+
+<span id="field_ext_midr_el1_fieldset_0_partnum">PartNum, bits \[15:4\]</span>  
+Primary Part Number for the device.
+
+On processors implemented by Arm, if the top four bits of the primary part number are `0x0` or `0x7`, the variant and architecture are encoded differently.
+
+This field has an <span class="small">IMPLEMENTATION DEFINED</span> value.
+
+Access to this field is RO.
+
+<!-- -->
+
+<span id="field_ext_midr_el1_fieldset_0_revision">Revision, bits \[3:0\]</span>  
+Revision number for the device.
+
+This field has an <span class="small">IMPLEMENTATION DEFINED</span> value.
+
+Access to this field is RO.
+
+###### Accessing MIDR_EL1
+
+MIDR_EL1 can be accessed through the external debug interface:
+
+| **Component** | **Offset** | **Instance** |
+|---------------|------------|--------------|
+| Debug         | `0xD00`    | MIDR_EL1     |
+
+Accessible as follows:
+
+- When DoubleLockStatus() or !IsCorePowered(), accesses to this register are <span class="small">IMPLEMENTATION DEFINED</span>.
+- Otherwise, accesses to this register are RO.

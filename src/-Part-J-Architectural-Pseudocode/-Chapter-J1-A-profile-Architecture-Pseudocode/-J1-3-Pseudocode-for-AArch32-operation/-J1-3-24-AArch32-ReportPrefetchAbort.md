@@ -1,0 +1,37 @@
+##### ​J1.3.24
+AArch32_ReportPrefetchAbort
+
+##### J1.3.24 AArch32_ReportPrefetchAbort
+
+<div>
+
+    // AArch32_ReportPrefetchAbort()
+    // =============================
+    // Report syndrome information for aborts taken to modes other than Hyp mode.
+    func AArch32_ReportPrefetchAbort(route_to_monitor : boolean, fault : FaultRecord)
+    begin
+        // The encoding used in the IFSR can be Long-descriptor format or Short-descriptor format.
+        // Normally, the current translation table format determines the format. For an abort from
+        // Non-secure state to Monitor mode, the IFSR uses the Long-descriptor format if any of the
+        // following applies:
+        // * The Secure TTBCR.EAE is set to 1.
+        // * It is taken from Hyp mode.
+        // * It is taken from EL1 or EL0, and the Non-secure TTBCR.EAE is set to 1.
+        var long_format : boolean = FALSE;
+        if route_to_monitor && CurrentSecurityState() != SS_Secure then
+            long_format = TTBCR_S().EAE == ‘1’ || PSTATE.EL == EL2 || TTBCR().EAE == ‘1’;
+        else
+            long_format = TTBCR().EAE == ‘1’;
+        end;
+        let fsr : bits(32) = AArch32_CommonFaultStatus(fault, long_format);
+        if route_to_monitor then
+            IFSR_S() = fsr;
+            IFAR_S() = fault.vaddress[31:0];
+        else
+            IFSR() = fsr;
+            IFAR() = fault.vaddress[31:0];
+        end;
+        return;
+    end;
+
+</div>

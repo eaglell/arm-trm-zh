@@ -1,0 +1,35 @@
+##### ​F2.6.6 Addressing modes
+
+##### F2.6.6 Addressing modes
+
+The address for a load or store is formed from two parts: a value from a base register, and an offset.
+
+The base register can be any one of the general-purpose registers R0-R12, SP, or LR.
+
+For loads, the base register can be the PC. This provides PC-relative addressing for position-independent code. Instructions marked (literal) in their title in <a href="/documentation/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F1-About-the-T32-and-A32-Instruction-Descriptions?lang=en#arminstset" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F1-About-the-T32-and-A32-Instruction-Descriptions?lang=en#arminstset">About the T32 and A32 Instruction Descriptions</a> are PC-relative loads.
+
+The offset takes one of three formats:
+
+Immediate  
+The offset is an unsigned number that can be added to or subtracted from the base register value. Immediate offset addressing is useful for accessing data elements that are a fixed distance from the start of the data object, such as structure fields, stack offsets, and input/output registers.
+
+Register  
+The offset is a value from a general-purpose register. The value can be added to, or subtracted from, the base register value. Register offsets are useful for accessing arrays or blocks of data.
+
+Scaled register  
+The offset is a general-purpose register, shifted by an immediate value, then added to or subtracted from the base register. This means an array index can be scaled by the size of each array element.
+
+The offset and base register can be used in three different ways to form the memory address. The addressing modes are described as follows:
+
+Offset  
+The offset is added to or subtracted from the base register to form the memory address.
+
+Pre-indexed  
+The offset is added to or subtracted from the base register to form the memory address. The base register is then updated with this new address, to permit automatic indexing through an array or memory block.
+
+Post-indexed  
+The value of the base register alone is used as the memory address. The offset is then added to or subtracted from the base register. The result is stored back in the base register, to permit automatic indexing through an array or memory block.
+
+> #### Note
+>
+> Not every variant is available for every instruction, and the range of permitted immediate values and the options for scaled registers vary from instruction to instruction. See <a href="/documentation/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F1-About-the-T32-and-A32-Instruction-Descriptions?lang=en#arminstset" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F1-About-the-T32-and-A32-Instruction-Descriptions?lang=en#arminstset">About the T32 and A32 Instruction Descriptions</a> for full details for each instruction.

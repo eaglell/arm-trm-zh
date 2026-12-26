@@ -1,0 +1,4 @@
+venv/
+downloads/*.pdf
+downloads/*.gz
+__pycache__/

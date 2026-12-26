@@ -1,0 +1,24 @@
+##### ​G5.10.3 Cache maintenance requirement
+created by changing translation table attributes
+
+##### G5.10.3 Cache maintenance requirement created by changing translation table attributes
+
+Any change to the translation tables to change the attributes of an area of memory can require maintenance of the translation tables, as described in <a href="/documentation/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G5-The-AArch32-Virtual-Memory-System-Architecture/-G5-9-TLB-maintenance-requirements/-G5-9-1-General-TLB-maintenance-requirements?lang=en#chdecegg" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G5-The-AArch32-Virtual-Memory-System-Architecture/-G5-9-TLB-maintenance-requirements/-G5-9-1-General-TLB-maintenance-requirements?lang=en#chdecegg">General TLB maintenance requirements</a>. If the change affects the cacheability attributes of the area of memory, including any change between Write-Through and Write-Back attributes, software must ensure that any cached copies of affected locations are removed from the caches, typically by cleaning and invalidating the locations from the levels of cache that might hold copies of the locations affected by the attribute change. Any of the following changes to the Inner Cacheability or Outer Cacheability attribute creates this maintenance requirement:
+
+- Write-Back to Write-Through.
+
+- Write-Back to Non-cacheable.
+
+- Write-Through to Non-cacheable.
+
+- Write-Through to Write-Back.
+
+The cache clean and invalidate avoids any possible coherency errors caused by mismatched memory attributes.
+
+Similarly, to avoid possible coherency errors caused by mismatched memory attributes, the following sequence must be followed when changing the Shareability attributes of a cacheable memory location:
+
+1.  Make the memory location Non-cacheable, Outer Shareable.
+
+2.  Clean and invalidate the location from them cache.
+
+3.  Change the Shareability attributes to the required new values.

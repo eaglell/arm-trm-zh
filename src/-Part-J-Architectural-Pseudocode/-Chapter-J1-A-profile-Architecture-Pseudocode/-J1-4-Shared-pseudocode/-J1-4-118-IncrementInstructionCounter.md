@@ -1,0 +1,25 @@
+##### ​J1.4.118
+IncrementInstructionCounter
+
+##### J1.4.118 IncrementInstructionCounter
+
+<div>
+
+    // IncrementInstructionCounter()
+    // =============================
+    // Increment the instruction counter and possibly set overflow bits.
+    func IncrementInstructionCounter(increment : integer)
+    begin
+        if CountPMUEvents(INSTRUCTION_COUNTER_ID) then
+            let old_value : integer = UInt(PMICNTR_EL0());
+            let new_value : integer = old_value + increment;
+            PMICNTR_EL0()           = new_value[63:0];
+            // The effective value of PMCR_EL0.LP is ‘1’ for the instruction counter
+            if old_value[64] != new_value[64] then
+                PMOVSSET_EL0().F0 = ‘1’;
+            end;
+        end;
+        return;
+    end;
+
+</div>

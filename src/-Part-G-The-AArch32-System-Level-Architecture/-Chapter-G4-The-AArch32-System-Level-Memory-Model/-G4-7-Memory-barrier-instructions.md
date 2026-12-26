@@ -1,0 +1,5 @@
+#### ​G4.7 Memory barrier instructions
+
+#### G4.7 Memory barrier instructions
+
+<a href="/documentation/ddi0487/na/-Part-E-The-AArch32-Application-Level-Architecture/-Chapter-E2-The-AArch32-Application-Level-Memory-Model/-E2-3-Definition-of-the-memory-model/-E2-3-5-Memory-barriers?lang=en#aa32chddehfb" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-E-The-AArch32-Application-Level-Architecture/-Chapter-E2-The-AArch32-Application-Level-Memory-Model/-E2-3-Definition-of-the-memory-model/-E2-3-5-Memory-barriers?lang=en#aa32chddehfb">Memory barriers</a> describes the memory barrier instructions. This section describes the system level controls of those instructions.

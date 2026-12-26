@@ -1,0 +1,189 @@
+##### ​F5.1.221 STLEXB
+
+##### F5.1.221 STLEXB
+
+Store-Release Exclusive Byte stores a byte from a register to memory if the executing PE has exclusive access to the memory at that address, and returns a status value of 0 if the store was successful, or of 1 if no store was performed.
+
+The instruction also has memory ordering semantics as described in <a href="/documentation/ddi0487/na/-Part-E-The-AArch32-Application-Level-Architecture/-Chapter-E2-The-AArch32-Application-Level-Memory-Model/-E2-3-Definition-of-the-memory-model/-E2-3-5-Memory-barriers?lang=en#aa32chdbdidf" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-E-The-AArch32-Application-Level-Architecture/-Chapter-E2-The-AArch32-Application-Level-Memory-Model/-E2-3-Definition-of-the-memory-model/-E2-3-5-Memory-barriers?lang=en#aa32chdbdidf">Load-Acquire, Store-Release</a>.
+
+For more information about support for shared memory, see <a href="/documentation/ddi0487/na/-Part-E-The-AArch32-Application-Level-Architecture/-Chapter-E2-The-AArch32-Application-Level-Memory-Model/-E2-10-Synchronization-and-semaphores?lang=en#cegdaeag" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-E-The-AArch32-Application-Level-Architecture/-Chapter-E2-The-AArch32-Application-Level-Memory-Model/-E2-10-Synchronization-and-semaphores?lang=en#cegdaeag">Synchronization and semaphores</a>. For information about memory accesses, see <a href="/documentation/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F1-About-the-T32-and-A32-Instruction-Descriptions/-F1-5-Memory-accesses?lang=en#chddjfjf" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F1-About-the-T32-and-A32-Instruction-Descriptions/-F1-5-Memory-accesses?lang=en#chddjfjf">Memory accesses</a>.
+
+It has encodings from the following instruction sets: A32 (<a href="/documentation/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F5-T32-and-A32-Base-Instruction-Set-Instruction-Descriptions/-F5-1-Alphabetical-list-of-T32-and-A32-base-instruction-set-instructions/-F5-1-221-STLEXB?lang=en#isa_stlexb_iclass_a1" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F5-T32-and-A32-Base-Instruction-Set-Instruction-Descriptions/-F5-1-Alphabetical-list-of-T32-and-A32-base-instruction-set-instructions/-F5-1-221-STLEXB?lang=en#isa_stlexb_iclass_a1">A1</a>) and T32 (<a href="/documentation/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F5-T32-and-A32-Base-Instruction-Set-Instruction-Descriptions/-F5-1-Alphabetical-list-of-T32-and-A32-base-instruction-set-instructions/-F5-1-221-STLEXB?lang=en#isa_stlexb_iclass_t1" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F5-T32-and-A32-Base-Instruction-Set-Instruction-Descriptions/-F5-1-Alphabetical-list-of-T32-and-A32-base-instruction-set-instructions/-F5-1-221-STLEXB?lang=en#isa_stlexb_iclass_t1">T1</a>).
+
+###### A1
+
+<div class="documents-fignone">
+
+<div>
+
+<a href="" class="documents-figcap"></a>
+
+</div>
+
+<img src="https://documentation-service.arm.com/static/6b23e309104f53664ed8aa0b?token=" class="document-resource" data-document-resource-id="6b23e309104f53664ed8aa0b" />
+
+</div>
+
+###### Encoding
+
+<div>
+
+    STLEXB{<c>}{<q>}  <Rd>, <Rt>, [<Rn>]
+
+</div>
+
+###### Decode for this encoding
+
+<div>
+
+    let d : integer = UInt(Rd);
+    let t : integer = UInt(Rt);
+    let n : integer = UInt(Rn);
+    if d == 15 || t == 15 || n == 15 then UnpredictableProcedure(); end;
+    if d == n || d == t then UnpredictableProcedure(); end;
+
+</div>
+
+###### <span class="small">CONSTRAINED UNPREDICTABLE</span> behavior
+
+If `d == t`, then one of the following behaviors must occur:
+
+- The instruction is <span class="small">UNDEFINED</span>.
+
+- The instruction executes as `NOP`.
+
+- The store instruction executes but the value stored is <span class="small">UNKNOWN</span>.
+
+If `d == n`, then one of the following behaviors must occur:
+
+- The instruction is <span class="small">UNDEFINED</span>.
+
+- The instruction executes as `NOP`.
+
+- The instruction performs the store to an <span class="small">UNKNOWN</span> address.
+
+###### T1
+
+<div class="documents-fignone">
+
+<div>
+
+<a href="" class="documents-figcap"></a>
+
+</div>
+
+<img src="https://documentation-service.arm.com/static/6b23e308104f53664ed89d44?token=" class="document-resource" data-document-resource-id="6b23e308104f53664ed89d44" />
+
+</div>
+
+###### Encoding
+
+<div>
+
+    STLEXB{<c>}{<q>}  <Rd>, <Rt>, [<Rn>]
+
+</div>
+
+###### Decode for this encoding
+
+<div>
+
+    let d : integer = UInt(Rd);
+    let t : integer = UInt(Rt);
+    let n : integer = UInt(Rn);
+    if d == 15 || t == 15 || n == 15 then UnpredictableProcedure(); end;
+    if d == n || d == t then UnpredictableProcedure(); end;
+
+</div>
+
+###### <span class="small">CONSTRAINED UNPREDICTABLE</span> behavior
+
+If `d == t`, then one of the following behaviors must occur:
+
+- The instruction is <span class="small">UNDEFINED</span>.
+
+- The instruction executes as `NOP`.
+
+- The store instruction executes but the value stored is <span class="small">UNKNOWN</span>.
+
+If `d == n`, then one of the following behaviors must occur:
+
+- The instruction is <span class="small">UNDEFINED</span>.
+
+- The instruction executes as `NOP`.
+
+- The instruction performs the store to an <span class="small">UNKNOWN</span> address.
+
+For more information about the <span class="small">CONSTRAINED UNPREDICTABLE</span> behavior of this instruction, see <a href="/documentation/ddi0487/na/-Part-K-Appendixes/-Appendix-K1-Architectural-Constraints-on-UNPREDICTABLE-Behaviors?lang=en#cjaegdjc" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-K-Appendixes/-Appendix-K1-Architectural-Constraints-on-UNPREDICTABLE-Behaviors?lang=en#cjaegdjc">Architectural Constraints on <span class="small">UNPREDICTABLE</span> behaviors</a>.
+
+###### Assembler Symbols
+
+\<c\>  
+<a href="" id="isa_stlexb_c__5">​</a> <a href="" id="isa_stlexb_al_option__4">​</a>
+
+See <a href="/documentation/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F1-About-the-T32-and-A32-Instruction-Descriptions/-F1-2-Standard-assembler-syntax-fields?lang=en#babbefhf" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F1-About-the-T32-and-A32-Instruction-Descriptions/-F1-2-Standard-assembler-syntax-fields?lang=en#babbefhf">Standard assembler syntax fields</a>.
+
+<!-- -->
+
+\<q\>  
+<a href="" id="isa_stlexb_qw_option">​</a> <a href="" id="isa_stlexb_qn_option">​</a>
+
+See <a href="/documentation/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F1-About-the-T32-and-A32-Instruction-Descriptions/-F1-2-Standard-assembler-syntax-fields?lang=en#babbefhf" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-F-The-AArch32-Instruction-Sets/-Chapter-F1-About-the-T32-and-A32-Instruction-Descriptions/-F1-2-Standard-assembler-syntax-fields?lang=en#babbefhf">Standard assembler syntax fields</a>.
+
+<!-- -->
+
+\<Rd\>  
+<a href="" id="isa_stlexb_rd__19">​</a>
+
+Is the destination general-purpose register into which the status result of the store exclusive is written, encoded in the “Rd” field. The value returned is:
+
+0  
+If the operation updates memory.
+
+1  
+If the operation fails to update memory.
+
+<!-- -->
+
+\<Rt\>  
+<a href="" id="isa_stlexb_rt">​</a>
+
+Is the general-purpose register to be transferred, encoded in the “Rt” field.
+
+<!-- -->
+
+\<Rn\>  
+<a href="" id="isa_stlexb_rn__12">​</a>
+
+Is the general-purpose base register, encoded in the “Rn” field.
+
+Aborts
+
+If a synchronous Data Abort exception is generated by the execution of this instruction:
+
+- Memory is not updated.
+
+- `<Rd>` is not updated.
+
+If `AArch32.ExclusiveMonitorsPass()` returns `FALSE` and the memory address, if accessed, would generate a synchronous Data Abort exception, it is <span class="small">IMPLEMENTATION DEFINED</span> whether the exception is generated.
+
+###### Operation
+
+<div>
+
+    if ConditionPassed() then
+        EncodingSpecificOperations();
+        let address : bits(32) = R(n);
+        if AArch32_ExclusiveMonitorsPass(address,1) then
+            MemO{8}(address) = R(t)[7:0];
+            R(d) = ZeroExtend{32}(‘0’);
+        else
+            R(d) = ZeroExtend{32}(‘1’);
+        end;
+    end;
+
+</div>
+
+###### Operational Information
+
+This instruction is a data-independent-time instruction as described in <a href="/documentation/ddi0487/na/-Part-E-The-AArch32-Application-Level-Architecture/-Chapter-E1-The-AArch32-Application-Level-Programmers--Model/-E1-2-The-Application-level-programmers--model-in-AArch32-state/-E1-2-5-About-the-DIT-bit?lang=en#beiidceg" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-E-The-AArch32-Application-Level-Architecture/-Chapter-E1-The-AArch32-Application-Level-Programmers--Model/-E1-2-The-Application-level-programmers--model-in-AArch32-state/-E1-2-5-About-the-DIT-bit?lang=en#beiidceg">About the DIT bit</a>.

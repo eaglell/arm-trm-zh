@@ -1,0 +1,16 @@
+##### ​G5.14.4 Long-descriptor Translation table
+walk
+
+##### G5.14.4 Long-descriptor Translation table walk
+
+A separate walk function is dedicated for Stage 1 Long-descriptor format, <a href="/documentation/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-3-Pseudocode-for-AArch32-operation/-J1-3-241-AArch32-S1WalkLD?lang=en#asl_func_aarch32_s1walkld_5" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-3-Pseudocode-for-AArch32-operation/-J1-3-241-AArch32-S1WalkLD?lang=en#asl_func_aarch32_s1walkld_5"><code>AArch32_S1WalkLD</code></a>`()`, and Stage 2, <a href="/documentation/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-3-Pseudocode-for-AArch32-operation/-J1-3-245-AArch32-S2Walk?lang=en#asl_func_aarch32_s2walk_4" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-3-Pseudocode-for-AArch32-operation/-J1-3-245-AArch32-S2Walk?lang=en#asl_func_aarch32_s2walk_4"><code>AArch32_S2Walk</code></a>`()`, which supports only Long-descriptor format. Each use walk parameters extracted from related System registers and held in S1TTWParams for stage 1 and S2TTWParams for stage 2. Parameters are collected based on the active translation regime. For instance, stage 1 EL2 translation regime parameters are obtained and returned by the function <a href="/documentation/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-3-Pseudocode-for-AArch32-operation/-J1-3-253-AArch32-S1TTWParamsEL2?lang=en#asl_func_aarch32_s1ttwparamsel2_0" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-3-Pseudocode-for-AArch32-operation/-J1-3-253-AArch32-S1TTWParamsEL2?lang=en#asl_func_aarch32_s1ttwparamsel2_0"><code>AArch32_S1TTWParamsEL2</code></a>`()`. Given these parameters, a walk initializes a walk state of the type TTWState, holding the base address of the first translation table.
+
+The walk progressively fetches and decodes Translation Table descriptors, updating the walk state to the next base address as it descends through the levels of tables until a Block or Page descriptor is discovered or an invalid descriptor is fetched. Decoding the descriptor for both stage 1 and stage 2 walks is carried out by the function <a href="/documentation/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-3-Pseudocode-for-AArch32-operation/-J1-3-238-AArch32-DecodeDescriptorTypeLD?lang=en#asl_func_aarch32_decodedescriptortypeld_2" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-3-Pseudocode-for-AArch32-operation/-J1-3-238-AArch32-DecodeDescriptorTypeLD?lang=en#asl_func_aarch32_decodedescriptortypeld_2"><code>AArch32_DecodeDescriptorTypeLD</code></a>`()`.
+
+For a non-faulting walk, a valid final walk state is returned, otherwise a faulting walk could report one of the following at a specified level:
+
+- Translation Fault.
+
+- Address Size Fault.
+
+- Access Flag Fault.

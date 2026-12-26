@@ -1,0 +1,8 @@
+##### ​F2.6.2 Halfword and byte loads and
+stores
+
+##### F2.6.2 Halfword and byte loads and stores
+
+Halfword and byte stores store the least significant halfword or byte from the register, to 16 or 8 bits of memory respectively. There is no distinction between signed and unsigned stores.
+
+Halfword and byte loads load 16 or 8 bits from memory into the least significant halfword or byte of a register. Unsigned loads zero-extend the loaded value to 32 bits, and signed loads sign-extend the value to 32 bits.

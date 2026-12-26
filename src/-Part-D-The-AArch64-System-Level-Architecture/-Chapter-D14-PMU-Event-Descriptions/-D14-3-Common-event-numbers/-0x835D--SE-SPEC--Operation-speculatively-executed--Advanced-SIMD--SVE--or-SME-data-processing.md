@@ -1,0 +1,9 @@
+##### ​0x835D, SE_SPEC, Operation
+speculatively executed, Advanced SIMD, SVE, or SME data
+processing
+
+##### `0x835D`, SE_SPEC, Operation speculatively executed, Advanced SIMD, SVE, or SME data processing
+
+The counter counts each operation counted by <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-3-Common-event-numbers/-0x001B--INST-SPEC--Operation-speculatively-executed?lang=en#event_inst_spec" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-3-Common-event-numbers/-0x001B--INST-SPEC--Operation-speculatively-executed?lang=en#event_inst_spec">INST_SPEC</a> that is an Advanced SIMD, SVE, or SME data-processing operation.
+
+See <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-3-Common-event-numbers/-0x8057--ASE-SVE-SPEC--Operation-speculatively-executed--Advanced-SIMD-data-processing-or-SVE-data-processing?lang=en#event_ase_sve_spec" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-3-Common-event-numbers/-0x8057--ASE-SVE-SPEC--Operation-speculatively-executed--Advanced-SIMD-data-processing-or-SVE-data-processing?lang=en#event_ase_sve_spec">ASE_SVE_SPEC</a> and <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-3-Common-event-numbers/-0x835C--SME-SPEC--Operation-speculatively-executed--SME-data-processing?lang=en#event_sme_spec" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-3-Common-event-numbers/-0x835C--SME-SPEC--Operation-speculatively-executed--SME-data-processing?lang=en#event_sme_spec">SME_SPEC</a> for these classifications.

@@ -1,0 +1,24 @@
+#### ​D2.6 Pseudocode description of debug
+exceptions
+
+#### D2.6 Pseudocode description of debug exceptions
+
+The <a href="/documentation/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-2-Pseudocode-for-AArch64-operation/-J1-2-128-AArch64-Abort?lang=en#asl_func_aarch64_abort_1" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-2-Pseudocode-for-AArch64-operation/-J1-2-128-AArch64-Abort?lang=en#asl_func_aarch64_abort_1"><code>AArch64_Abort</code></a>`()` function processes `FaultRecord` objects, as described in <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D7-The-AArch64-System-Level-Memory-Model/-D7-8-Pseudocode-description-of-general-memory-System-instructions/-D7-8-7-Abort-exceptions?lang=en#chdedbhd" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D7-The-AArch64-System-Level-Memory-Model/-D7-8-Pseudocode-description-of-general-memory-System-instructions/-D7-8-7-Abort-exceptions?lang=en#chdedbhd">Abort exceptions</a>, and generates a debug exception.
+
+Some functions called by <a href="/documentation/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-2-Pseudocode-for-AArch64-operation/-J1-2-128-AArch64-Abort?lang=en#asl_func_aarch64_abort_1" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-2-Pseudocode-for-AArch64-operation/-J1-2-128-AArch64-Abort?lang=en#asl_func_aarch64_abort_1"><code>AArch64_Abort</code></a>`()` are:
+
+- <a href="/documentation/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-2-Pseudocode-for-AArch64-operation/-J1-2-149-AArch64-BreakpointException?lang=en#asl_func_aarch64_breakpointexception_1" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-2-Pseudocode-for-AArch64-operation/-J1-2-149-AArch64-BreakpointException?lang=en#asl_func_aarch64_breakpointexception_1"><code>AArch64_BreakpointException</code></a>`()`.
+
+- <a href="/documentation/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-2-Pseudocode-for-AArch64-operation/-J1-2-153-AArch64-WatchpointException?lang=en#asl_func_aarch64_watchpointexception_1" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-2-Pseudocode-for-AArch64-operation/-J1-2-153-AArch64-WatchpointException?lang=en#asl_func_aarch64_watchpointexception_1"><code>AArch64_WatchpointException</code></a>`()`.
+
+- <a href="/documentation/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-2-Pseudocode-for-AArch64-operation/-J1-2-152-AArch64-VectorCatchException?lang=en#asl_func_aarch64_vectorcatchexception_1" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-2-Pseudocode-for-AArch64-operation/-J1-2-152-AArch64-VectorCatchException?lang=en#asl_func_aarch64_vectorcatchexception_1"><code>AArch64_VectorCatchException</code></a>`()`.
+
+- <a href="/documentation/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-2-Pseudocode-for-AArch64-operation/-J1-2-134-AArch64-InstructionAbort?lang=en#asl_func_aarch64_instructionabort_1" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-2-Pseudocode-for-AArch64-operation/-J1-2-134-AArch64-InstructionAbort?lang=en#asl_func_aarch64_instructionabort_1"><code>AArch64_InstructionAbort</code></a>`()`.
+
+- <a href="/documentation/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-2-Pseudocode-for-AArch64-operation/-J1-2-132-AArch64-DataAbort?lang=en#asl_func_aarch64_dataabort_1" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode/-J1-2-Pseudocode-for-AArch64-operation/-J1-2-132-AArch64-DataAbort?lang=en#asl_func_aarch64_dataabort_1"><code>AArch64_DataAbort</code></a>`()`.
+
+<!-- -->
+
+<!-- -->
+
+These functions are defined in <a href="/documentation/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode?lang=en#chap_pseudocode" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-J-Architectural-Pseudocode/-Chapter-J1-A-profile-Architecture-Pseudocode?lang=en#chap_pseudocode">A-profile Architecture Pseudocode</a>.

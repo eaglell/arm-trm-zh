@@ -1,0 +1,20 @@
+##### ​C3.5.10 Shift (immediate)
+
+##### C3.5.10 Shift (immediate)
+
+Shifts and rotates by a constant amount are implemented as aliases of the Bitfield move or Extract register instructions. The shift or rotate amount must be in the range 0 to one less than the register width of the instruction, inclusive.
+
+<a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C3-A64-Instruction-Set-Overview/-C3-5-Data-processing---immediate/-C3-5-10-Shift--immediate-?lang=en#tbl_chdjfedg" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C3-A64-Instruction-Set-Overview/-C3-5-Data-processing---immediate/-C3-5-10-Shift--immediate-?lang=en#tbl_chdjfedg">Table C3-89</a> shows the aliases that can be used as immediate shift and rotate instructions.
+
+<div>
+
+| Mnemonic | Instruction                        | See                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+|----------|------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `ASR`    | Arithmetic shift right (immediate) | <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C6-A64-Base-Instruction-Descriptions/-C6-2-Alphabetical-list-of-A64-base-instructions/-C6-2-20-ASR--immediate-?lang=en#isa_asr_sbfm" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C6-A64-Base-Instruction-Descriptions/-C6-2-Alphabetical-list-of-A64-base-instructions/-C6-2-20-ASR--immediate-?lang=en#isa_asr_sbfm">ASR (immediate)</a>   |
+| `LSL`    | Logical shift left (immediate)     | <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C6-A64-Base-Instruction-Descriptions/-C6-2-Alphabetical-list-of-A64-base-instructions/-C6-2-272-LSL--immediate-?lang=en#isa_lsl_ubfm" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C6-A64-Base-Instruction-Descriptions/-C6-2-Alphabetical-list-of-A64-base-instructions/-C6-2-272-LSL--immediate-?lang=en#isa_lsl_ubfm">LSL (immediate)</a> |
+| `LSR`    | Logical shift right (immediate)    | <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C6-A64-Base-Instruction-Descriptions/-C6-2-Alphabetical-list-of-A64-base-instructions/-C6-2-275-LSR--immediate-?lang=en#isa_lsr_ubfm" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C6-A64-Base-Instruction-Descriptions/-C6-2-Alphabetical-list-of-A64-base-instructions/-C6-2-275-LSR--immediate-?lang=en#isa_lsr_ubfm">LSR (immediate)</a> |
+| `ROR`    | Rotate right (immediate)           | <a href="/documentation/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C6-A64-Base-Instruction-Descriptions/-C6-2-Alphabetical-list-of-A64-base-instructions/-C6-2-349-ROR--immediate-?lang=en#isa_ror_extr" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-C-The-AArch64-Instruction-Set/-Chapter-C6-A64-Base-Instruction-Descriptions/-C6-2-Alphabetical-list-of-A64-base-instructions/-C6-2-349-ROR--immediate-?lang=en#isa_ror_extr">ROR (immediate)</a> |
+
+Table C3-89 Aliases for immediate shift and rotate instructions
+
+</div>

@@ -1,0 +1,6 @@
+##### ​0x8232, LOCAL_MEM_WR, Access to
+memory attached to this device, demand access, write
+
+##### `0x8232`, LOCAL_MEM_WR, Access to memory attached to this device, demand access, write
+
+The counter counts each access counted by <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-3-Common-event-numbers/-0x8233--LOCAL-MEM-RW--Access-to-memory-attached-to-this-device--demand-access?lang=en#event_local_mem_rw" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-3-Common-event-numbers/-0x8233--LOCAL-MEM-RW--Access-to-memory-attached-to-this-device--demand-access?lang=en#event_local_mem_rw">LOCAL_MEM_RW</a> that is a demand <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-1-Definitions/-D14-1-1-Definition-of-terms?lang=en#caccfcjj" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-1-Definitions/-D14-1-1-Definition-of-terms?lang=en#caccfcjj">Memory-write operation</a>.

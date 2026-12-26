@@ -1,0 +1,137 @@
+#### ​K6.1 Providing a complete set of features
+in a system level implementation
+
+#### K6.1 Providing a complete set of features in a system level implementation
+
+As an example system design, using memory-mapped Generic Timer components as described in <a href="/documentation/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer?lang=en#cegiiegb" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer?lang=en#cegiiegb">System Level Implementation of the Generic Timer</a>, the feature set of a System registers counter and timer, in an implementation that includes Non-secure EL2 and EL3, can be implemented using the following set of timer frames:
+
+- A <a href="/documentation/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-1-The-CNTCTLBase-frame?lang=en#tbl_bgbihgid" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-1-The-CNTCTLBase-frame?lang=en#tbl_bgbihgid">CNTCTLBase</a> control frame.
+
+- The following <a href="/documentation/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-2-The-CNTBaseN-and-CNTEL0BaseN-frames?lang=en#cegedbea" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-2-The-CNTBaseN-and-CNTEL0BaseN-frames?lang=en#cegedbea">CNTBase</a> *N* timer frames:
+
+Frame 0  
+Accessible by Non-secure accesses, with second view and virtual capability. This provides the Non-secure EL1&0 timers.
+
+Frame 1  
+Accessible by Non-secure accesses, with no second view and no virtual capability. This provides the Non-secure EL2 timers.
+
+<!-- -->
+
+Frame 2  
+Accessible only by Secure accesses, with a second view but no virtual capability. This provides the Secure PL1&0 timers, meaning:
+
+- Compared to a PE where EL3 is using AArch64, it provides the Secure EL1&0 timer.
+
+- Compared to a PE where EL3 is using AArch32, it provides the only Secure state timer.
+
+<!-- -->
+
+Frame 3  
+Accessible only by Secure accesses, with no second view and no virtual capability. This provides the EL3 timers.
+
+> #### Note
+>
+> This frame is not required for a memory-mapped timer that provides only the feature set of a PE for which EL3 is using AArch32.
+
+In this implementation, the full set of implemented frames, and accessibility as memory pages in the different translation regimes, is as follows:
+
+<a href="/documentation/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-1-The-CNTCTLBase-frame?lang=en#tbl_bgbihgid" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-1-The-CNTCTLBase-frame?lang=en#tbl_bgbihgid">CNTCTLBase</a>  
+The control frame. This frame is accessible in both the Secure and Non-secure memory maps, and:
+
+- In the Secure EL1&0 translation regime, this frame is accessible only at EL1.
+
+- In the Non-secure EL2 translation regime, this frame is accessible.
+
+- In the Non-secure EL1&0 translation regime, this frame is not accessible.
+
+<a href="/documentation/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-2-The-CNTBaseN-and-CNTEL0BaseN-frames?lang=en#cegcjcac" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-2-The-CNTBaseN-and-CNTEL0BaseN-frames?lang=en#cegcjcac">CNTBase</a>0  
+The first view of the Non-secure EL1&0 timers. This frame is accessible only in the Non-secure memory map, and:
+
+- In the Secure EL1&0 translation regime, this frame is accessible only at EL1.
+
+- In the Non-secure EL2 translation regime, this frame is accessible.
+
+- In the Non-secure EL1&0 translation regime, this frame is accessible only at EL1.
+
+<a href="/documentation/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-2-The-CNTBaseN-and-CNTEL0BaseN-frames?lang=en#cegigjeg" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-2-The-CNTBaseN-and-CNTEL0BaseN-frames?lang=en#cegigjeg">CNTEL0Base</a>0  
+The second view of <a href="/documentation/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-2-The-CNTBaseN-and-CNTEL0BaseN-frames?lang=en#cegcjcac" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-2-The-CNTBaseN-and-CNTEL0BaseN-frames?lang=en#cegcjcac">CNTBase</a>0, meaning it is the EL0 view of the Non-secure EL1&0 timers. This frame is accessible only in the Non-secure memory map, and:
+
+- In the Secure EL1&0 translation regime, the architecture permits this frame to be accessible at EL1, or at EL1 and EL0, but does not require either of these options.
+
+- In the Non-secure EL2 translation regime, this frame is accessible.
+
+- In the Non-secure EL1&0 translation regime, this frame is accessible at EL1 and EL0.
+
+<!-- -->
+
+<a href="/documentation/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-2-The-CNTBaseN-and-CNTEL0BaseN-frames?lang=en#cegcjcac" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-2-The-CNTBaseN-and-CNTEL0BaseN-frames?lang=en#cegcjcac">CNTBase</a>1  
+The first and only view of the Non-secure EL2 timers. This frame is accessible only in Non-secure memory map, and:
+
+- When EL3 is using AArch64:
+
+  - In the Secure EL1&0 translation regime, this frame is accessible only at EL1.
+
+  - In the EL3 translation regime, this frame is accessible.
+
+- When EL3 is using AArch32, in the Secure PL1&0 translation regime, this frame is accessible only at PL1 (EL3).
+
+- In the Non-secure EL2 translation regime, this frame is accessible.
+
+- In the Non-secure EL1&0 translation regime, this frame is not accessible.
+
+<!-- -->
+
+<a href="/documentation/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-2-The-CNTBaseN-and-CNTEL0BaseN-frames?lang=en#cegcjcac" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-2-The-CNTBaseN-and-CNTEL0BaseN-frames?lang=en#cegcjcac">CNTBase</a>2  
+The first view of the Secure EL1&0, or PL1&0 timers.
+
+> #### Note
+>
+> In AArch64 state, these timers are always called the Secure EL1&0 timers. In AArch32 state they are usually called the Secure PL1&0 timers because, in AArch32 Secure state, whether some of the PE modes map to EL1 or to EL3 depends on whether EL3 is using AArch64 or AArch32. See <a href="/documentation/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G1-The-AArch32-System-Level-Programmers--Model/-G1-7-Security-state--Exception-levels--and-AArch32-execution-privilege?lang=en#chdfhajj" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G1-The-AArch32-System-Level-Programmers--Model/-G1-7-Security-state--Exception-levels--and-AArch32-execution-privilege?lang=en#chdfhajj">Security state, Exception levels, and AArch32 execution privilege</a>.
+
+This frame is accessible only in the Secure memory map, and:
+
+- When EL3 is using AArch64:
+
+  - In the Secure EL1&0 translation regime, this frame is accessible only at EL1.
+
+  - In the EL3 translation regime, this frame is accessible.
+
+- When EL3 is using AArch32, in the Secure PL1&0 translation regime, this frame is accessible only at PL1 (EL3).
+
+- Because the frame is in Secure memory, it is not accessible in any Non-secure translation regime.
+
+<!-- -->
+
+<a href="/documentation/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-2-The-CNTBaseN-and-CNTEL0BaseN-frames?lang=en#cegigjeg" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-2-The-CNTBaseN-and-CNTEL0BaseN-frames?lang=en#cegigjeg">CNTEL0Base</a>2  
+The second view of <a href="/documentation/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-2-The-CNTBaseN-and-CNTEL0BaseN-frames?lang=en#cegcjcac" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-2-The-CNTBaseN-and-CNTEL0BaseN-frames?lang=en#cegcjcac">CNTBase</a>2, meaning it is the EL0 view of the Secure EL1&0, or PL1&0, timers.
+
+> #### Note
+>
+> See the Note in the description of the CNTBase2 frame for more information about the naming of these timers.
+
+This frame is accessible only in the Secure memory map, and:
+
+- When EL3 is using AArch64:
+
+  - In the Secure EL1&0 translation regime, this frame is accessible at EL1 and EL0.
+
+  - In the EL3 translation regime, this frame is accessible.
+
+- When EL3 is using AArch32, in the Secure PL1&0 translation regime, this frame is accessible at PL1 (EL3) and EL0.
+
+- Because the frame is in Secure memory, it is not accessible in any Non-secure translation regime.
+
+<!-- -->
+
+<a href="/documentation/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-2-The-CNTBaseN-and-CNTEL0BaseN-frames?lang=en#cegcjcac" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-I-Memory-mapped-Components-of-the-Arm-Architecture/-Chapter-I2-System-Level-Implementation-of-the-Generic-Timer/-I2-3-Memory-mapped-timer-components/-I2-3-2-The-CNTBaseN-and-CNTEL0BaseN-frames?lang=en#cegcjcac">CNTBase</a>3  
+The first and only view of the EL3 timers. This frame is accessible only in the Secure memory map, and:
+
+- When EL3 is using AArch64:
+
+  - In the Secure EL1&0 translation regime, this frame is not accessible.
+
+  - In the EL3 translation regime, this frame is accessible.
+
+- When EL3 is using AArch32, this frame is not accessible.
+
+- Because the frame is in Secure memory, it is not accessible in any Non-secure translation regime.

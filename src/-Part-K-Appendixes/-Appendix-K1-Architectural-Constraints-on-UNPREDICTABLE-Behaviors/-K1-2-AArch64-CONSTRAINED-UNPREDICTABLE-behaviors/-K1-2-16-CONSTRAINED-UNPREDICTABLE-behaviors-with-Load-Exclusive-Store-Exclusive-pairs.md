@@ -1,0 +1,23 @@
+##### ​K1.2.16 CONSTRAINED
+UNPREDICTABLE behaviors with Load-Exclusive/Store-Exclusive
+pairs
+
+##### K1.2.16 <span class="small">CONSTRAINED UNPREDICTABLE</span> behaviors with Load-Exclusive/Store-Exclusive pairs
+
+<a href="/documentation/ddi0487/na/-Part-B-The-AArch64-Application-Level-Architecture/-Chapter-B2-The-AArch64-Application-Level-Memory-Model/-B2-12-Synchronization-and-semaphores/-B2-12-5-Load-Exclusive-and-Store-Exclusive-instruction-usage-restrictions?lang=en#chdhffei" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-B-The-AArch64-Application-Level-Architecture/-Chapter-B2-The-AArch64-Application-Level-Memory-Model/-B2-12-Synchronization-and-semaphores/-B2-12-5-Load-Exclusive-and-Store-Exclusive-instruction-usage-restrictions?lang=en#chdhffei">Load-Exclusive and Store-Exclusive instruction usage restrictions</a> defines a Load-Exclusive/Store-Exclusive pair, and identifies various <span class="small">CONSTRAINED UNPREDICTABLE</span> behaviors associated with using Load-Exclusive/Store-Exclusive pairs. In summary, these cases are:
+
+- The target virtual address of a `StoreExcl` instruction is different from the virtual address of the preceding `LoadExcl` instruction in the same thread of execution.
+
+- The transaction size of a `StoreExcl` instruction is different from the transaction size of the preceding `LoadExcl` instruction in the same thread of execution.
+
+- The `StoreExcl` instruction accesses a different number of registers than the preceding `LoadExcl` instruction in the same thread of execution.
+
+- The memory attributes for a `StoreExcl` instruction are different from the memory attributes for the preceding `LoadExcl` instruction in the same thread of execution, either:
+
+  - Because the translation of the accessed address changes between the `LoadExcl` instruction and the `StoreExcl` instruction.
+
+  - Because the `LoadExcl` instruction and the `StoreExcl` instruction use different virtual addresses, with different attributes, that point to the same physical address.
+
+In addition, the effect of a data or unified cache invalidate, clean, or clean and invalidate instruction on a local or global Exclusives monitor that is in the Exclusive Access state is <span class="small">CONSTRAINED UNPREDICTABLE</span>.
+
+See the descriptions in <a href="/documentation/ddi0487/na/-Part-B-The-AArch64-Application-Level-Architecture/-Chapter-B2-The-AArch64-Application-Level-Memory-Model/-B2-12-Synchronization-and-semaphores/-B2-12-5-Load-Exclusive-and-Store-Exclusive-instruction-usage-restrictions?lang=en#chdhffei" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-B-The-AArch64-Application-Level-Architecture/-Chapter-B2-The-AArch64-Application-Level-Memory-Model/-B2-12-Synchronization-and-semaphores/-B2-12-5-Load-Exclusive-and-Store-Exclusive-instruction-usage-restrictions?lang=en#chdhffei">Load-Exclusive and Store-Exclusive instruction usage restrictions</a> for the permitted behavior in each of these cases, and any constraints that might apply to whether the case is <span class="small">CONSTRAINED UNPREDICTABLE</span>.

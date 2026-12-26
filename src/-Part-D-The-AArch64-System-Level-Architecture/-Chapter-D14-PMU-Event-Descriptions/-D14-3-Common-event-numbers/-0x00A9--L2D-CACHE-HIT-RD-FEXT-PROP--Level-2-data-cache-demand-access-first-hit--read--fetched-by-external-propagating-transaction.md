@@ -1,0 +1,7 @@
+##### ​0x00A9,
+L2D_CACHE_HIT_RD_FEXT_PROP, Level 2 data cache demand access first hit,
+read, fetched by external propagating transaction
+
+##### `0x00A9`, L2D_CACHE_HIT_RD_FEXT_PROP, Level 2 data cache demand access first hit, read, fetched by external propagating transaction
+
+The counter counts each demand access first hit counted by <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-3-Common-event-numbers/-0x00AB--L2D-CACHE-HIT-RW-FEXT-PROP--Level-2-data-cache-demand-access-first-hit--fetched-by-external-propagating-transaction?lang=en#event_l2d_cache_hit_rw_fext_prop" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-3-Common-event-numbers/-0x00AB--L2D-CACHE-HIT-RW-FEXT-PROP--Level-2-data-cache-demand-access-first-hit--fetched-by-external-propagating-transaction?lang=en#event_l2d_cache_hit_rw_fext_prop">L2D_CACHE_HIT_RW_FEXT_PROP</a> due to a demand <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-1-Definitions/-D14-1-1-Definition-of-terms?lang=en#caceiega" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D14-PMU-Event-Descriptions/-D14-1-Definitions/-D14-1-1-Definition-of-terms?lang=en#caceiega">Memory-read operation</a>.

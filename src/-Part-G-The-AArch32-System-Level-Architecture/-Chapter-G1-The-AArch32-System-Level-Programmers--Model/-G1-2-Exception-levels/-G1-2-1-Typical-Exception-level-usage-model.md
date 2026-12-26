@@ -1,0 +1,20 @@
+##### ​G1.2.1 Typical Exception level usage
+model
+
+##### G1.2.1 Typical Exception level usage model
+
+The architecture does not specify what software uses which Exception level. Such choices are outside the scope of the architecture. However, the following is a common usage model for the Exception levels:
+
+EL0  
+Applications.
+
+EL1  
+OS kernel and associated functions that are typically described as *privileged*.
+
+EL2  
+Hypervisor.
+
+<!-- -->
+
+EL3  
+Secure monitor.

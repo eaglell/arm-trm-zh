@@ -1,0 +1,12 @@
+##### ​K1.1.14 Unallocated values with register
+fields of CP15 registers and Translation Table entries
+
+##### K1.1.14 Unallocated values with register fields of CP15 registers and Translation Table entries
+
+Unless stated elsewhere, all unallocated or reserved values of fields with allocated values within CP15 registers and Translation Table entries be have in one in one of the following ways:
+
+- The encoding maps onto any of the allocated values but otherwise does not cause <span class="small">UNPREDICTABLE</span> behavior.
+
+- The encodings cause effects that could be achieved by a combination of more than one of the allocated encodings.
+
+- The encodings cause the field to have no functional effect.

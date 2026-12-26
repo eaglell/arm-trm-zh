@@ -1,0 +1,10 @@
+##### ​E2.10.6 Use of WFE and SEV instructions by
+spin-locks
+
+##### E2.10.6 Use of WFE and SEV instructions by spin-locks
+
+The architecture provides Wait For Event, Send Event, and Send Event Local instructions, `WFE`, `SEV`, `SEVL`, that can assist with reducing power consumption and bus contention caused by PEs repeatedly attempting to obtain a spin-lock. These instructions can be used at the application level, but a complete understanding of what they do depends on a system level understanding of exceptions. They are described in <a href="/documentation/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G1-The-AArch32-System-Level-Programmers--Model/-G1-19-Mechanisms-for-entering-a-low-power-state/-G1-19-1-Wait-For-Event-and-Send-Event?lang=en#cfijiihe" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G1-The-AArch32-System-Level-Programmers--Model/-G1-19-Mechanisms-for-entering-a-low-power-state/-G1-19-1-Wait-For-Event-and-Send-Event?lang=en#cfijiihe">Wait For Event and Send Event</a>. However, when the global monitor for a PE changes from Exclusive Access state to Open Access state, an event is generated.
+
+> #### Note
+>
+> This is equivalent to issuing an `SEVL` instruction on the PE for which the monitor state has changed. It removes the need for spinlock code to include an `SEV` instruction after clearing a spinlock.

@@ -1,0 +1,8 @@
+##### ​D2.11.2 Rules for setting MDSCR_EL1.SS to
+1
+
+##### D2.11.2 Rules for setting MDSCR_EL1.SS to 1
+
+Debugger software must be executing in an Exception level and Security state that debug exceptions are disabled from when it sets <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D24-AArch64-System-Register-Descriptions/-D24-3-Debug-System-registers/-D24-3-20-MDSCR-EL1--Monitor-Debug-System-Control-Register?lang=en#reg_aarch64_mdscr_el1" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D24-AArch64-System-Register-Descriptions/-D24-3-Debug-System-registers/-D24-3-20-MDSCR-EL1--Monitor-Debug-System-Control-Register?lang=en#reg_aarch64_mdscr_el1">MDSCR_EL1</a>.SS to 1.
+
+The Exception level that hosts the debugger software must be using AArch64.

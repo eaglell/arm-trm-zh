@@ -1,0 +1,44 @@
+##### ​J1.3.25
+AArch32_TakeDataAbortException
+
+##### J1.3.25 AArch32_TakeDataAbortException
+
+<div>
+
+    // AArch32_TakeDataAbortException()
+    // ================================
+    func AArch32_TakeDataAbortException(fault : FaultRecord)
+    begin
+        var sea_target : bits(2);
+        if IsExternalAbort(fault) then
+            sea_target = SyncExternalAbortTarget(fault);
+        else
+            sea_target = ARBITRARY : bits(2);
+        end;
+        let route_to_monitor : boolean = IsExternalAbort(fault) && sea_target == EL3;
+        let route_to_hyp : boolean     = (EL2Enabled() && PSTATE.EL IN {EL0, EL1} &&
+                                          (HCR().TGE == ‘1’ ||
+                                          (IsExternalAbort(fault) && sea_target == EL2) ||
+                                          (IsDebugException(fault) && HDCR().TDE == ‘1’) ||
+                                           IsSecondStage(fault)));
+        let preferred_exception_return : bits(32) = ThisInstrAddr{32}();
+        let vect_offset : integer = 0x10;
+        let lr_offset : integer = 8;
+        if IsDebugException(fault) then DBGDSCRext().MOE = fault.debugmoe; end;
+        if route_to_monitor then
+            AArch32_ReportDataAbort(route_to_monitor, fault);
+            AArch32_EnterMonitorMode(preferred_exception_return, lr_offset, vect_offset);
+        elsif PSTATE.EL == EL2 || route_to_hyp then
+            let except : ExceptionRecord = AArch32_AbortSyndrome(Exception_DataAbort, fault, EL2);
+            if PSTATE.EL == EL2 then
+                AArch32_EnterHypMode(except, preferred_exception_return, vect_offset);
+            else
+                AArch32_EnterHypMode(except, preferred_exception_return, 0x14);
+            end;
+        else
+            AArch32_ReportDataAbort(route_to_monitor, fault);
+            AArch32_EnterMode(M32_Abort, preferred_exception_return, lr_offset, vect_offset);
+        end;
+    end;
+
+</div>

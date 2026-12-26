@@ -1,0 +1,37 @@
+##### ​J1.2.40
+AArch64_GenerateDebugExceptionsFrom
+
+##### J1.2.40 AArch64_GenerateDebugExceptionsFrom
+
+<div>
+
+    // AArch64_GenerateDebugExceptionsFrom()
+    // =====================================
+    func AArch64_GenerateDebugExceptionsFrom(from_el : bits(2), from_state : SecurityState,
+                                             mask : bit) => boolean
+    begin
+        if OSLSR_EL1().OSLK == ‘1’ || DoubleLockStatus() || Halted() then
+            return FALSE;
+        end;
+        let route_to_el2 : boolean = (HaveEL(EL2) &&
+                                      (from_state != SS_Secure || IsSecureEL2Enabled()) &&
+                                      (HCR_EL2().TGE == ‘1’ || MDCR_EL2().TDE == ‘1’));
+        let target : bits(2) = (if route_to_el2 then EL2 else EL1);
+        var enabled : boolean;
+        if HaveEL(EL3) && from_state == SS_Secure then
+            enabled = MDCR_EL3().SDD == ‘0’;
+            if from_el == EL0 && ELUsingAArch32(EL1) then
+                enabled = enabled || SDER32_EL3().SUIDEN == ‘1’;
+            end;
+        else
+            enabled = TRUE;
+        end;
+        if from_el == target then
+            enabled = enabled && MDSCR_EL1().KDE == ‘1’ && mask == ‘0’;
+        else
+            enabled = enabled && UInt(target) > UInt(from_el);
+        end;
+        return enabled;
+    end;
+
+</div>

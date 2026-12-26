@@ -1,0 +1,28 @@
+##### ​J1.2.529
+ImplementedSMEVectorLength
+
+##### J1.2.529 ImplementedSMEVectorLength
+
+<div>
+
+    // ImplementedSMEVectorLength()
+    // ============================
+    // Reduce SVE/SME vector length to a supported value (power of two)
+    readonly func ImplementedSMEVectorLength(nbits_in : integer) => VecLen
+    begin
+        let maxbits : VecLen = MaxImplementedSVL();
+        assert 128 <= maxbits && maxbits <= 2048 && IsPow2(maxbits);
+        var nbits : integer = Min(nbits_in, maxbits);
+        assert 128 <= nbits && nbits <= 2048 && AlignDownSize(nbits, 128) == nbits;
+        // Search for a supported power-of-two VL less than or equal to nbits
+        while nbits > 128 && !SupportedPowerTwoSVL(nbits) looplimit 7 do
+            nbits = nbits - 128;
+        end;
+        // Return the smallest supported power-of-two VL
+        while nbits < maxbits && !SupportedPowerTwoSVL(nbits) looplimit 7 do
+            nbits = nbits * 2;
+        end;
+        return nbits as VecLen;
+    end;
+
+</div>

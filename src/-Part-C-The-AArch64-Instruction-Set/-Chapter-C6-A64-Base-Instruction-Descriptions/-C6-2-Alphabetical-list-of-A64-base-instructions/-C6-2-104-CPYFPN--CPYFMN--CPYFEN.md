@@ -1,0 +1,276 @@
+##### ​C6.2.104 CPYFPN, CPYFMN, CPYFEN
+
+##### C6.2.104 CPYFPN, CPYFMN, CPYFEN
+
+Memory copy forward-only, reads and writes non-temporal
+
+These instructions copy a requested number of bytes in memory from a source address to a destination address in a forward direction. The prologue, main, and epilogue instructions are expected to be run in succession and to appear consecutively in memory: CPYFPN, then CPYFMN, and then CPYFEN.
+
+CPYFPN performs some preconditioning of the arguments suitable for using the CPYFMN instruction, and copies an <span class="small">IMPLEMENTATION DEFINED</span> portion of the requested number of bytes. CPYFMN copies a further <span class="small">IMPLEMENTATION DEFINED</span> portion of the remaining bytes. CPYFEN copies any final remaining bytes.
+
+> #### Note
+>
+> The ability to copy an <span class="small">IMPLEMENTATION DEFINED</span> number of bytes allows an implementation to optimize how the bytes being copied are divided between the different instructions.
+
+For more information on exceptions specific to memory copy instructions, see <a href="/documentation/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D1-The-AArch64-System-Level-Programmers--Model/-D1-4-Exceptions/-D1-4-5-Synchronous-exception-types?lang=en#mdsec_memcpy_and_memset_exceptions" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D1-The-AArch64-System-Level-Programmers--Model/-D1-4-Exceptions/-D1-4-5-Synchronous-exception-types?lang=en#mdsec_memcpy_and_memset_exceptions">Memory Copy and Memory Set exceptions</a>.
+
+The memory copy performed by these instructions is in the forward direction only, so the instructions are suitable for a memory copy only where there is no overlap between the source and destination locations, or where the source address is greater than or equal to the destination address.
+
+The architecture supports two algorithms for the memory copy: option A and option B. Which algorithm is used is <span class="small">IMPLEMENTATION DEFINED</span>.
+
+> #### Note
+>
+> Portable software should not assume that the choice of algorithm is constant.
+
+For CPYFPN:
+
+- If Xn\[63\] == `'1'`, the copy size is saturated to `0x7FFFFFFFFFFFFFFF`.
+
+On completion of CPYFPN, option A:
+
+- Xn holds -1 times the number of bytes in the saturated copy size remaining to be copied.
+- Xs holds the original Xs + saturated copy size.
+- Xd holds the original Xd + saturated copy size.
+- PSTATE.{N,Z,C,V} are set to {0,0,0,0}.
+
+On completion of CPYFPN, option B:
+
+- Xn holds the number of bytes in the saturated copy size remaining to be copied.
+- Xs holds the lowest address that has not been copied from.
+- Xd holds the lowest address that has not been copied to.
+- PSTATE.{N,Z,C,V} are set to {0,0,1,0}.
+
+For CPYFMN, option A, when PSTATE.C = `'0'`:
+
+- Xn holds a signed 64-bit integer.
+- Xn holds -1 times the number of bytes remaining to be copied.
+- Xs holds the lowest address to be copied from - Xn.
+- Xd holds the lowest address to be copied to - Xn.
+- On completion of the instruction, Xn holds -1 times the number of bytes remaining to be copied.
+
+For CPYFMN, option B, when PSTATE.C = `'1'`:
+
+- Xn holds the number of bytes remaining to be copied.
+- Xs holds the lowest address to be copied from.
+- Xd holds the lowest address to be copied to.
+- On completion of the instruction:
+  - Xn holds the number of bytes remaining to be copied.
+  - Xs holds the lowest address that has not been copied from.
+  - Xd holds the lowest address that has not been copied to.
+
+For CPYFEN, option A, when PSTATE.C = `'0'`:
+
+- Xn holds a signed 64-bit integer.
+- Xn holds -1 times the number of bytes remaining to be copied.
+- Xs holds the lowest address to be copied from - Xn.
+- Xd holds the lowest address to be copied to - Xn.
+- On completion of the instruction, Xn holds 0.
+
+For CPYFEN, option B, when PSTATE.C = `'1'`:
+
+- Xn holds the number of bytes remaining to be copied.
+- Xs holds the lowest address to be copied from.
+- Xd holds the lowest address to be copied to.
+- On completion of the instruction:
+  - Xn holds 0.
+  - Xs holds the lowest address that has not been copied from.
+  - Xd holds the lowest address that has not been copied to.
+
+###### Integer
+
+###### (FEAT_MOPS)
+
+<div class="documents-fignone">
+
+<div>
+
+<a href="" class="documents-figcap"></a>
+
+</div>
+
+<img src="https://documentation-service.arm.com/static/6b23e309104f53664ed8a612?token=" class="document-resource" data-document-resource-id="6b23e309104f53664ed8a612" />
+
+</div>
+
+###### Encoding for the Prologue variant
+
+Applies when `(op1 == '00')`
+
+<div>
+
+    CPYFPN  [<Xd>]!, [<Xs>]!, <Xn>!
+
+</div>
+
+###### Encoding for the Main variant
+
+Applies when `(op1 == '01')`
+
+<div>
+
+    CPYFMN  [<Xd>]!, [<Xs>]!, <Xn>!
+
+</div>
+
+###### Encoding for the Epilogue variant
+
+Applies when `(op1 == '10')`
+
+<div>
+
+    CPYFEN  [<Xd>]!, [<Xs>]!, <Xn>!
+
+</div>
+
+###### Decode for all variants of this encoding
+
+<div>
+
+    if !IsFeatureImplemented(FEAT_MOPS) || sz != ‘00’ then EndOfDecode(Decode_UNDEF); end;
+    var memcpy : CPYParams;
+    memcpy.d = UInt(Rd);
+    memcpy.s = UInt(Rs);
+    memcpy.n = UInt(Rn);
+    let options : bits(4) = op2;
+    let rnontemporal : boolean = options[3] == ‘1’;
+    let wnontemporal : boolean = options[2] == ‘1’;
+    case op1 of
+        when ‘00’ => memcpy.stage = MOPSStage_Prologue;
+        when ‘01’ => memcpy.stage = MOPSStage_Main;
+        when ‘10’ => memcpy.stage = MOPSStage_Epilogue;
+    end;
+
+</div>
+
+For information about the <span class="small">CONSTRAINED UNPREDICTABLE</span> behavior of this instruction, see <a href="/documentation/ddi0487/na/-Part-K-Appendixes/-Appendix-K1-Architectural-Constraints-on-UNPREDICTABLE-Behaviors?lang=en#cjaegdjc" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-K-Appendixes/-Appendix-K1-Architectural-Constraints-on-UNPREDICTABLE-Behaviors?lang=en#cjaegdjc">Architectural Constraints on <span class="small">UNPREDICTABLE</span> behaviors</a>, and particularly <a href="/documentation/ddi0487/na/-Part-K-Appendixes/-Appendix-K1-Architectural-Constraints-on-UNPREDICTABLE-Behaviors/-K1-2-AArch64-CONSTRAINED-UNPREDICTABLE-behaviors/-K1-2-17-CONSTRAINED-UNPREDICTABLE-behavior-for-A64-instructions?lang=en#cegciddei6" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-K-Appendixes/-Appendix-K1-Architectural-Constraints-on-UNPREDICTABLE-Behaviors/-K1-2-AArch64-CONSTRAINED-UNPREDICTABLE-behaviors/-K1-2-17-CONSTRAINED-UNPREDICTABLE-behavior-for-A64-instructions?lang=en#cegciddei6">Memory Copy and Memory Set CPY*</a> and <a href="/documentation/ddi0487/na/-Part-K-Appendixes/-Appendix-K1-Architectural-Constraints-on-UNPREDICTABLE-Behaviors/-K1-2-AArch64-CONSTRAINED-UNPREDICTABLE-behaviors/-K1-2-13-Crossing-a-page-boundary-with-different-memory-types-or-Shareability-attributes?lang=en#cegccgae" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-K-Appendixes/-Appendix-K1-Architectural-Constraints-on-UNPREDICTABLE-Behaviors/-K1-2-AArch64-CONSTRAINED-UNPREDICTABLE-behaviors/-K1-2-13-Crossing-a-page-boundary-with-different-memory-types-or-Shareability-attributes?lang=en#cegccgae">Crossing a page boundary with different memory types or Shareability attributes</a>.
+
+###### Assembler Symbols
+
+\<Xd\>  
+<a href="" id="isa_cpyfpn_xdorxzr">​</a>
+
+For the “Prologue” variant: is the 64-bit name of the general-purpose register that holds the destination address and is updated by the instruction, encoded in the “Rd” field.
+
+<a href="" id="isa_cpyfpn_xdorxzr__2">​</a>
+
+For the “Epilogue” and “Main” variants: is the 64-bit name of the general-purpose register that holds an encoding of the destination address, encoded in the “Rd” field.
+
+<!-- -->
+
+\<Xs\>  
+<a href="" id="isa_cpyfpn_xsorxzr__5">​</a>
+
+For the “Prologue” variant: is the 64-bit name of the general-purpose register that holds the source address and is updated by the instruction, encoded in the “Rs” field.
+
+<a href="" id="isa_cpyfpn_xsorxzr__6">​</a>
+
+For the “Epilogue” and “Main” variants: is the 64-bit name of the general-purpose register that holds an encoding of the source address, encoded in the “Rs” field.
+
+<!-- -->
+
+\<Xn\>  
+<a href="" id="isa_cpyfpn_xnorxzr__2">​</a>
+
+For the “Prologue” variant: is the 64-bit name of the general-purpose register that holds the number of bytes to be transferred and is updated by the instruction to encode the remaining size and destination, encoded in the “Rn” field.
+
+<a href="" id="isa_cpyfpn_xnorxzr__3">​</a>
+
+For the “Main” variant: is the 64-bit name of the general-purpose register that holds an encoding of the number of bytes to be transferred, encoded in the “Rn” field.
+
+<a href="" id="isa_cpyfpn_xnorxzr__4">​</a>
+
+For the “Epilogue” variant: is the 64-bit name of the general-purpose register that holds an encoding of the number of bytes to be transferred and is set to zero on completion of the instruction, encoded in the “Rn” field.
+
+###### Operation
+
+<div>
+
+    CheckMOPSEnabled();
+    CheckCPYConstrainedUnpredictable(memcpy.n, memcpy.d, memcpy.s);
+    memcpy.nzcv        = PSTATE.[N,Z,C,V];
+    memcpy.toaddress   = X{64}(memcpy.d);
+    memcpy.fromaddress = X{64}(memcpy.s);
+    memcpy.cpysize     = SInt(X{64}(memcpy.n));
+    memcpy.implements_option_a = CPYFOptionA();
+    let rprivileged : boolean = (if options[1] == ‘1’ then AArch64_IsUnprivAccessPriv()
+                                    else PSTATE.EL != EL0);
+    let wprivileged : boolean = (if options[0] == ‘1’ then AArch64_IsUnprivAccessPriv()
+                                    else PSTATE.EL != EL0);
+    let raccdesc : AccessDescriptor = CreateAccDescMOPS(MemOp_LOAD,  rprivileged, rnontemporal);
+    let waccdesc : AccessDescriptor = CreateAccDescMOPS(MemOp_STORE, wprivileged, wnontemporal);
+    if memcpy.stage == MOPSStage_Prologue then
+        if memcpy.cpysize[63] == ‘1’ then memcpy.cpysize = ArchMaxMOPSBlockSize; end;
+        if memcpy.implements_option_a then
+            memcpy.nzcv = ‘0000’;
+            // Copy in the forward direction offsets the arguments.
+            memcpy.toaddress   = memcpy.toaddress   + memcpy.cpysize;
+            memcpy.fromaddress = memcpy.fromaddress + memcpy.cpysize;
+            memcpy.cpysize     = 0 - memcpy.cpysize;
+        else
+            memcpy.nzcv = ‘0010’;
+        end;
+    end;
+    memcpy.stagecpysize = MemCpyStageSize(memcpy);
+    if memcpy.stage != MOPSStage_Prologue then
+        CheckMemCpyParams(memcpy, options);
+    end;
+    var copied : integer;
+    var iswrite : boolean;
+    var memaddrdesc : AddressDescriptor;
+    var memstatus : PhysMemRetStatus;
+    memcpy.forward = TRUE;
+    var fault : boolean  = FALSE;
+    var B : MOPSBlockSize = 0;
+    if memcpy.implements_option_a then
+        while memcpy.stagecpysize != 0 && !fault looplimit ArchMaxMOPSBlockSize do
+            // IMP DEF selection of the block size that is worked on. While many
+            // implementations might make this constant, that is not assumed.
+            B = CPYSizeChoice(memcpy);
+            assert B <= -1 * memcpy.stagecpysize;
+            (copied, iswrite, memaddrdesc, memstatus) = MemCpyBytes(
+                                                            memcpy.toaddress   + memcpy.cpysize,
+                                                            memcpy.fromaddress + memcpy.cpysize,
+                                                            memcpy.forward, B,
+                                                            raccdesc, waccdesc);
+            if copied != B then
+                fault = TRUE;
+            else
+                memcpy.cpysize      = memcpy.cpysize + B;
+                memcpy.stagecpysize = memcpy.stagecpysize + B;
+            end;
+        end;
+    else
+        while memcpy.stagecpysize > 0 && !fault looplimit ArchMaxMOPSBlockSize do
+            // IMP DEF selection of the block size that is worked on. While many
+            // implementations might make this constant, that is not assumed.
+            B = CPYSizeChoice(memcpy);
+            assert B <= memcpy.stagecpysize;
+            (copied, iswrite, memaddrdesc, memstatus) = MemCpyBytes(memcpy.toaddress,
+                                                                    memcpy.fromaddress,
+                                                                    memcpy.forward, B,
+                                                                    raccdesc, waccdesc);
+            if copied != B then
+                fault = TRUE;
+            else
+                memcpy.fromaddress  = memcpy.fromaddress + B;
+                memcpy.toaddress    = memcpy.toaddress   + B;
+                memcpy.cpysize      = memcpy.cpysize     - B;
+                memcpy.stagecpysize = memcpy.stagecpysize - B;
+            end;
+        end;
+    end;
+    UpdateCpyRegisters(memcpy, fault, copied);
+    if fault then
+        if IsFault(memaddrdesc) then
+            AArch64_Abort(memaddrdesc.fault);
+        end;
+        if IsFault(memstatus) then
+            let accdesc : AccessDescriptor = if iswrite then waccdesc else raccdesc;
+            HandleExternalAbort(memstatus, iswrite, memaddrdesc, B, accdesc);
+        end;
+    end;
+    if memcpy.stage == MOPSStage_Prologue then
+        PSTATE.[N,Z,C,V] = memcpy.nzcv;
+    end;
+
+</div>

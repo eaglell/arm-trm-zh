@@ -1,0 +1,20 @@
+##### ​G5.4.3 Control of Secure or Non-secure
+memory access, VMSAv8-32 Short-descriptor format
+
+##### G5.4.3 Control of Secure or Non-secure memory access, VMSAv8-32 Short-descriptor format
+
+<a href="/documentation/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G5-The-AArch32-Virtual-Memory-System-Architecture/-G5-3-Translation-tables/-G5-3-5-Access-to-the-Secure-or-Non-secure-PA-map?lang=en#beijjibf" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G5-The-AArch32-Virtual-Memory-System-Architecture/-G5-3-Translation-tables/-G5-3-5-Access-to-the-Secure-or-Non-secure-PA-map?lang=en#beijjibf">Access to the Secure or Non-secure PA map</a> describes how the NS bit in the translation table entries:
+
+- For accesses from Secure state, determines whether the access is to Secure or Non-secure memory.
+
+- Is ignored by accesses from Non-secure state.
+
+In the Short-descriptor translation table format, the NS bit is defined only in the level 1 translation tables. This means that, in a level 1 descriptor for a translation table, the NS bit defines the PA map, Secure or Non-secure, for all of the Large pages and Small pages of memory described by that table.
+
+The NS bit of a level 1 descriptor for a translation table has no effect on the PA map in which that translation table is held. As stated in <a href="/documentation/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G5-The-AArch32-Virtual-Memory-System-Architecture/-G5-3-Translation-tables/-G5-3-5-Access-to-the-Secure-or-Non-secure-PA-map?lang=en#chdiidde" class="document-topic" data-document-topic-path="/ddi0487/na/-Part-G-The-AArch32-System-Level-Architecture/-Chapter-G5-The-AArch32-Virtual-Memory-System-Architecture/-G5-3-Translation-tables/-G5-3-5-Access-to-the-Secure-or-Non-secure-PA-map?lang=en#chdiidde">Secure and Non-secure address spaces</a>, the PA of that translation table is in:
+
+- The Secure address map if the translation table walk is in Secure state.
+
+- The Non-secure address map if the translation table walk is in Non-secure state.
+
+This means the granularity of the Secure and Non-secure memory maps is 1MB. However, in these memory maps, table entries can define physical memory regions with a granularity of 4KB.
